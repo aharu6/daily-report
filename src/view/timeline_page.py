@@ -81,7 +81,7 @@ class TimelinePage:
             
             self.date_component_includeicon = ft.Column(
                 controls = [
-                    ft.Icon(ft.icons.CALENDAR_MONTH),
+                    ft.Icon(ft.Icons.CALENDAR_MONTH),
                     self.Date,
                     ],
                 width = 130,
@@ -103,16 +103,16 @@ class TimelinePage:
         # editbutton
         # main.pyを参照にeditButtonを追加
         self.editButton = ft.IconButton(
-            icon=ft.icons.DELETE_OUTLINE,
+            icon=ft.Icons.DELETE_OUTLINE,
             icon_size=25,
-            selected_icon  = ft.icons.DELETE,
+            selected_icon  = ft.Icons.DELETE,
             tooltip="削除モード切り替え",
             selected_icon_color = "red",
             on_click=lambda e: Handlers.toggle_delete_button(e=e,page=self.page, columns=self.columns),
         )
         
         self.reloadData = ft.IconButton(
-            icon = ft.icons.STORAGE,
+            icon = ft.Icons.STORAGE,
             tooltip="端末に保存したデータから読み込む",
             icon_size = 25,
             on_click = lambda e:ReloadDataHandler.toggle_Reload_Data(
@@ -144,7 +144,7 @@ class TimelinePage:
         )
 
         self.read_csvfile = ft.IconButton(
-            icon=ft.icons.FILE_OPEN,
+            icon=ft.Icons.FILE_OPEN,
             tooltip="csvファイルから読み込む",
             on_click=lambda e: load_csvfile.pick_files(allow_multiple=False)
         )
@@ -167,7 +167,7 @@ class TimelinePage:
         if not self.comments:
             self.comments = [
                 ft.IconButton(
-                    icon=ft.icons.COMMENT,
+                    icon=ft.Icons.COMMENT,
                     on_click=lambda e: Handlers.create_dialog_for_comment(
                         e=e,
                         comments=self.comments,
@@ -209,7 +209,7 @@ class TimelinePage:
         )
 
         self.comment = ft.IconButton(
-            icon=ft.icons.COMMENT,
+            icon=ft.Icons.COMMENT,
             on_click=lambda e: Handlers.dlg_open(
                 e=e,comment_dict=self.comment_dict,dlg=self.dlg,
                 comment_field=self.comment_field,page=self.page
@@ -219,7 +219,7 @@ class TimelinePage:
         self.temp_save_message = ft.Container(
             ft.Row(
                 controls = [
-                    ft.Icon(ft.icons.CHECK,color = "green",visible = False),
+                    ft.Icon(ft.Icons.CHECK,color = "green",visible = False),
                     ft.Text("一時保存が完了しました",color = "green",visible = False),
                 ]
             )
@@ -261,7 +261,7 @@ class TimelinePage:
         ))
         self.save_message = ft.Container(ft.Row(
             controls=[
-                ft.Icon(ft.icons.CHECK,color  = "green",visible = False ),
+                ft.Icon(ft.Icons.CHECK,color  = "green",visible = False ),
                 ft.Text("保存が完了しました", color="green", visible=False),
             ]
         ))
@@ -316,8 +316,8 @@ class TimelinePage:
                                     width=114,
                                     tooltip = ft.Tooltip(
                                         message = kind["info"],
-                                        text_style = ft.TextStyle(size=15,color=ft.colors.BLACK),
-                                        bgcolor=ft.colors.WHITE),
+                                        text_style = ft.TextStyle(size=15,color=ft.Colors.BLACK),
+                                        bgcolor=ft.Colors.WHITE),
                                     height=110,
                                     bgcolor=Handlers.change_color(kind["task"]),
                                     border_radius=ft.border_radius.only(top_left = 10,bottom_right = 10),
@@ -470,7 +470,7 @@ class TimelinePage:
                 )
         # ampmSelecticon
         self.iconforampmselect = ft.Icon(
-            ft.icons.SCHEDULE,
+            ft.Icons.SCHEDULE,
         )
         
         self.amDropDown = ft.TextButton(
@@ -537,13 +537,13 @@ class TimelinePage:
         #スクロールボタンを実装してみる
         #コンテンツの左移動するボタン
         self.backscrollButton = ft.ElevatedButton(
-            content = ft.Icon(ft.icons.ARROW_BACK_IOS),
+            content = ft.Icon(ft.Icons.ARROW_BACK_IOS),
             width = 450,
             on_click = lambda _:self.TimeLine.scroll_to(delta = -100,duration = 200)
         )
         #コンテンツ右移動まで移動するボタン
         self.forwardscrollButton = ft.ElevatedButton(
-            content = ft.Icon(ft.icons.ARROW_FORWARD_IOS),
+            content = ft.Icon(ft.Icons.ARROW_FORWARD_IOS),
             width = 450,
             on_click  = lambda _ :self.TimeLine.scroll_to(delta = 100,duration = 200) #self.TimeLine.scroll_to(delta = 40,duration = 200)
         )
@@ -560,15 +560,15 @@ class TimelinePage:
         self.TimeLine.theme = ft.Theme(
             scrollbar_theme=ft.ScrollbarTheme(
                 track_color={
-                    ft.ControlState.HOVERED: ft.colors.AMBER,
-                    ft.ControlState.DEFAULT: ft.colors.TRANSPARENT,
+                    ft.ControlState.HOVERED: ft.Colors.AMBER,
+                    ft.ControlState.DEFAULT: ft.Colors.TRANSPARENT,
                 },
                 track_visibility=True,
-                track_border_color=ft.colors.BLUE,
+                track_border_color=ft.Colors.BLUE,
                 thumb_visibility=True,
                 thumb_color={
-                    ft.ControlState.HOVERED: ft.colors.RED,
-                    ft.ControlState.DEFAULT: ft.colors.GREY_300,
+                    ft.ControlState.HOVERED: ft.Colors.RED,
+                    ft.ControlState.DEFAULT: ft.Colors.GREY_300,
                 },
                 thickness=30,
                 radius=15,
@@ -625,7 +625,7 @@ class TimelinePage:
 
             
         self.iconforphName = ft.Icon(
-            ft.icons.ACCOUNT_CIRCLE,
+            ft.Icons.ACCOUNT_CIRCLE,
         )
         
 
@@ -644,7 +644,7 @@ class TimelinePage:
                             ft.Container(width=10),
                             ft.Text(name, size=15),
                             ft.IconButton(
-                                ft.icons.DELETE_OUTLINE,
+                                ft.Icons.DELETE_OUTLINE,
                                 on_click=lambda e: Handlers.delete_name(
                                     e, self.phNameList, self.page
                                 ),
@@ -767,32 +767,32 @@ class TimelinePage:
                     self.save_error_message,
                     ft.CupertinoNavigationBar(
                         selected_index=0,
-                        bgcolor=ft.colors.BLUE_GREY_50,
-                        inactive_color=ft.colors.GREY,
-                        active_color=ft.colors.BLACK,
+                        bgcolor=ft.Colors.BLUE_GREY_50,
+                        inactive_color=ft.Colors.GREY,
+                        active_color=ft.Colors.BLACK,
                         on_change=lambda e: Handlers_Main().on_navigation_change(
                             e, self.page
                         ),
                         destinations=[
                             ft.NavigationBarDestination(
-                                icon=ft.icons.TIMELINE,
+                                icon=ft.Icons.TIMELINE,
                                 label="Timeline",
-                                selected_icon=ft.icons.BORDER_COLOR,
+                                selected_icon=ft.Icons.BORDER_COLOR,
                             ),
                             ft.NavigationBarDestination(
-                                icon=ft.icons.AUTO_GRAPH,
+                                icon=ft.Icons.AUTO_GRAPH,
                                 label="Chart",
-                                selected_icon=ft.icons.AUTO_GRAPH,
+                                selected_icon=ft.Icons.AUTO_GRAPH,
                             ),
                             ft.NavigationBarDestination(
-                                icon=ft.icons.CALENDAR_MONTH,
+                                icon=ft.Icons.CALENDAR_MONTH,
                                 label="Calendar",
-                                selected_icon=ft.icons.CALENDAR_TODAY,
+                                selected_icon=ft.Icons.CALENDAR_TODAY,
                             ),
                             ft.NavigationBarDestination(
-                                icon=ft.icons.SETTINGS,
+                                icon=ft.Icons.SETTINGS,
                                 label="Settings",
-                                selected_icon=ft.icons.SETTINGS,
+                                selected_icon=ft.Icons.SETTINGS,
                             ),
                         ],
                     ),

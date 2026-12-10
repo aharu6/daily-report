@@ -296,16 +296,18 @@ class WriteCSVHandler:
             if phName.value=="Add":
                 # csvファイルは書き出さずにエラーメッセージのみ表示に再設定する
                 require_name.visible = True
-                page.snack_bar=ft.SnackBar(ft.Text("名前を選択してください"))
-                page.snack_bar.open = True
-                page.update()
+                # Flet 0.28 では page.snack_bar が廃止されたため、
+                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                snack_bar = ft.SnackBar(ft.Text("名前を選択してください"))
+                page.open(snack_bar)
                 return
             elif check_locate_data == False:
                 #csvファイルは書き出さずにエラーメッセージのみ表示に再設定する
                 require_location.visible = True
-                page.snack_bar=ft.SnackBar(ft.Text("複数の病棟が選択されている時間帯があります。病棟は1つのみ選択してください。"))
-                page.snack_bar.open = True
-                page.update()
+                # Flet 0.28 では page.snack_bar が廃止されたため、
+                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                snack_bar = ft.SnackBar(ft.Text("複数の病棟が選択されている時間帯があります。病棟は1つのみ選択してください。"))
+                page.open(snack_bar)
                 return
             elif (
                 select_directory.result

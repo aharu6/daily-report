@@ -68,7 +68,7 @@ class ReloadDataHandler:
             drawer.controls[1].content.controls.append(ft.ListTile(
                 title = ft.Text(i),
                 trailing = ft.IconButton(
-                    ft.icons.EDIT_SQUARE, 
+                    ft.Icons.EDIT_SQUARE, 
                     on_click = lambda e:ReloadDataHandler.open_saved_data(
                         e=e,
                         page=page,
@@ -177,9 +177,10 @@ class ReloadDataHandler:
                     radio_raw = page.client_storage.get("radio_selected_data")
             if not isinstance(load_radio_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
-                page.snack_bar=ft.SnackBar(ft.Text("保存済みの単一選択データが読み込めませんでした。開く操作を中止しました"))
-                page.snack_bar.open = True
-                page.update()
+                # Flet 0.28 では page.snack_bar が廃止されたため、
+                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                snack_bar = ft.SnackBar(ft.Text("保存済みの単一選択データが読み込めませんでした。開く操作を中止しました"))
+                page.open(snack_bar)
                 return
         
         location_raw = page.client_storage.get("location_data")
@@ -197,9 +198,10 @@ class ReloadDataHandler:
                     location_raw = page.client_storage.get("location_data")
             if not isinstance(load_location_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
-                page.snack_bar=ft.SnackBar(ft.Text("保存済みの病棟データが読み込めませんでした。開く操作を中止しました"))
-                page.snack_bar.open = True
-                page.update()
+                # Flet 0.28 では page.snack_bar が廃止されたため、
+                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                snack_bar = ft.SnackBar(ft.Text("保存済みの病棟データが読み込めませんでした。開く操作を中止しました"))
+                page.open(snack_bar)
                 return
         
         
@@ -218,7 +220,7 @@ class ReloadDataHandler:
                     content=ft.Column(
                         controls = [
                             ft.Container(
-                                content = ft.Icon(ft.icons.DOUBLE_ARROW,color = "#2D6E7E"),
+                                content = ft.Icon(ft.Icons.DOUBLE_ARROW,color = "#2D6E7E"),
                                 width = 50,
                                 height = 50,
                                 border_radius = 50,
@@ -267,7 +269,7 @@ class ReloadDataHandler:
                     content=ft.Column(
                         controls = [
                             ft.IconButton(
-                                icon=ft.icons.DELETE_OUTLINE,
+                                icon=ft.Icons.DELETE_OUTLINE,
                                 visible=False,
                                 icon_size=20,
                                 icon_color="red",
@@ -323,7 +325,7 @@ class ReloadDataHandler:
                                         
                                         ), 
                                     ],
-                                icon = ft.icons.MORE_VERT,
+                                icon = ft.Icons.MORE_VERT,
                                 tooltip = "編集",
                                 icon_size = 20,
                                 on_open = lambda e:MakePopup.pop_up_reload(e=e,customDrawerAm=custumDrawerAm,customDrawerPm=custumDrawerPm,page=page,
@@ -471,22 +473,22 @@ class ReloadDataHandler:
         #病棟を選択してくださいの表示は消す
         if total_num_am["count"]>0:
             require_location.content.controls[1].title.color="green"
-            require_location.content.controls[1].leading=ft.Icon(ft.icons.CHECK_CIRCLE_OUTLINE, color="green")
+            require_location.content.controls[1].leading=ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE, color="green")
             require_location.content.controls[1].data="true"
         elif total_num_am["count"]==0:
             require_location.content.controls[1].title.color="red"
-            require_location.content.controls[1].leading=ft.Icon(ft.icons.HIGHLIGHT_OFF, color="red")
+            require_location.content.controls[1].leading=ft.Icon(ft.Icons.HIGHLIGHT_OFF, color="red")
             require_location.content.controls[1].data="false"
             require_location.content.controls[0].visible =True
             require_location.content.controls[2].visible =True
         
         if total_num_pm["count"]>0:
             require_location.content.controls[2].title.color="green"
-            require_location.content.controls[2].leading=ft.Icon(ft.icons.CHECK_CIRCLE_OUTLINE, color="green")
+            require_location.content.controls[2].leading=ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE, color="green")
             require_location.content.controls[2].data="true"
         elif total_num_pm["count"]==0:
             require_location.content.controls[2].title.color="red"
-            require_location.content.controls[2].leading=ft.Icon(ft.icons.HIGHLIGHT_OFF, color="red")
+            require_location.content.controls[2].leading=ft.Icon(ft.Icons.HIGHLIGHT_OFF, color="red")
             require_location.content.controls[2].data="false"
             require_location.content.controls[0].visible =True
             require_location.content.controls[1].visible =True
