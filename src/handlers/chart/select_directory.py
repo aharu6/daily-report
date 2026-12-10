@@ -71,7 +71,7 @@ class SelectDirectoryHandler:
             hint_text="絞り込み対象名を入力。複数入力する場合はカンマ区切りで入力,例えば: 名前1, 名前2, 名前3",
         )
 
-        filtering_message = ft.Text("絞り込みが完了しました。集計を開始することができます。", color=ft.colors.GREEN,visible=False)
+        filtering_message = ft.Text("絞り込みが完了しました。集計を開始することができます。", color=ft.Colors.GREEN,visible=False)
         filtering_loading=ft.Container()
         #pick_file_nameに該当ファイル名を渡す
         #選択したファイルで結合dfを形成
@@ -90,7 +90,7 @@ class SelectDirectoryHandler:
                 )
             ]
 
-            df_ready_message = ft.Text("選択したファイルを集計する準備ができました。集計を開始することができます。", color=ft.colors.GREEN,visible = False)
+            df_ready_message = ft.Text("選択したファイルを集計する準備ができました。集計を開始することができます。", color=ft.Colors.GREEN,visible = False)
             file_filer_content.tabs[0].content.controls = [
                 ft.ElevatedButton("集計準備開始"),
                 df_ready_message,
@@ -297,7 +297,7 @@ class SelectDirectoryHandler:
         #該当データがないときはメッセージを表示する
         if len(result_files) == 0:
             filtering_message.value = "該当するデータがありません。条件を変更して再度絞り込みを行ってください。"
-            filtering_message.color = ft.colors.RED
+            filtering_message.color = ft.Colors.RED
             filtering_message.visible = True
             filtering_message.update()
             threading.Timer(
@@ -319,12 +319,15 @@ class SelectDirectoryHandler:
             dfs = [df for df in results if df is not None]
         
         if not dfs:
-            page.snack_bar = ft.SnackBar(
+            # Flet 0.28 では page.snack_bar プロパティが廃止されたため、
+            # SnackBar を生成して page.open() で表示する方式に変更した。
+            # page.open() は open=True の設定と画面更新まで行うので、
+            # 旧方式の「page.snack_bar.open = True; page.update()」は不要。
+            snack_bar = ft.SnackBar(
                 content = ft.Text("有効なCSVファイルが選択されていません。"),
-                bgcolor = ft.colors.RED
+                bgcolor = ft.Colors.RED
             )
-            page.snack_bar.open = True
-            page.update()
+            page.open(snack_bar)
             return
 
         #選択したファイル名を取得して、結合処理を行う

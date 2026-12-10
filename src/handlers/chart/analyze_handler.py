@@ -48,7 +48,7 @@ class Handlers_analyze:
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
                 on_click=lambda _:Chart_Download_Handler.open_directory(page=page,barchart=fig,chart_name="heatmap"),
 
@@ -103,7 +103,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -160,7 +160,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -218,7 +218,7 @@ class Handlers_analyze:
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
                 on_click=lambda _:Chart_Download_Handler.open_directory(
                     page=page,
@@ -264,7 +264,7 @@ class Handlers_analyze:
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
                 on_click=lambda _:Chart_Download_Handler.open_directory(page=page,barchart=fig,chart_name="task_date"),
             ),
@@ -288,7 +288,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -339,7 +339,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -400,7 +400,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -516,7 +516,7 @@ class Handlers_analyze:
             ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,
@@ -620,7 +620,7 @@ class Handlers_analyze:
                     ),
             ft.ElevatedButton(
                 "保存",
-                icon=ft.icons.DOWNLOAD,
+                icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
                 on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
                     page=page,

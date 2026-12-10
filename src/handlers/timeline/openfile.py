@@ -39,7 +39,7 @@ class Openfile:
                         content = ft.Column(
                             controls=[
                                 ft.Container(
-                                    content=ft.Icon(ft.icons.DOUBLE_ARROW,color="#2D6E7E"),
+                                    content=ft.Icon(ft.Icons.DOUBLE_ARROW,color="#2D6E7E"),
                                     width=50,
                                     height=50,
                                     border_radius=50,
@@ -86,7 +86,7 @@ class Openfile:
                         content = ft.Column(
                             controls=[
                                 ft.IconButton(
-                                    icon=ft.icons.DELETE_OUTLINE,
+                                    icon=ft.Icons.DELETE_OUTLINE,
                                     visible=False,
                                     icon_size=20,
                                     icon_color="red",
@@ -140,7 +140,7 @@ class Openfile:
                                             radio_selected_data = radio_selected_data,date=date
                                         ),
                                     ],
-                                    icon = ft.icons.MORE_VERT,
+                                    icon = ft.Icons.MORE_VERT,
                                     tooltip = "編集",
                                     icon_size = 20,
                                     on_open = lambda e:MakePopup.pop_up_reload(
@@ -362,12 +362,12 @@ class Openfile:
             if total_num_am["count"] >0 and total_num_pm["count"] >0:#AM,PM両方とも複数病棟が選択されている場合には全ての表示を消す
                 #am
                 require_location.content.controls[1].title.color = "green"
-                require_location.content.controls[1].leading = ft.Icon(ft.icons.CHECK_CIRCLE_OUTLINE,color="green")
+                require_location.content.controls[1].leading = ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE,color="green")
                 require_location.content.controls[1].data = "true"
                 require_location.content.controls[1].visible =False
                 #pm
                 require_location.content.controls[2].title.color = "green"
-                require_location.content.controls[2].leading = ft.Icon(ft.icons.CHECK_CIRCLE_OUTLINE,color="green")
+                require_location.content.controls[2].leading = ft.Icon(ft.Icons.CHECK_CIRCLE_OUTLINE,color="green")
                 require_location.content.controls[2].data = "true"
                 require_location.content.controls[2].visible =False
 
@@ -378,7 +378,7 @@ class Openfile:
                 print("amの病棟が選択されていません")
                 #am　            
                 require_location.content.controls[1].title.color = "red"
-                require_location.content.controls[1].leading = ft.Icon(ft.icons.HIGHLIGHT_OFF,color="red")
+                require_location.content.controls[1].leading = ft.Icon(ft.Icons.HIGHLIGHT_OFF,color="red")
                 require_location.content.controls[1].data = "false"
                 require_location.content.controls[0].visible =True
                 require_location.content.controls[1].visible =True
@@ -390,7 +390,7 @@ class Openfile:
                 require_location.content.controls[1].data = "true"
                 #pm
                 require_location.content.controls[2].title.color = "red"
-                require_location.content.controls[2].leading = ft.Icon(ft.icons.HIGHLIGHT_OFF,color="red")
+                require_location.content.controls[2].leading = ft.Icon(ft.Icons.HIGHLIGHT_OFF,color="red")
                 require_location.content.controls[2].data = "false"
                 require_location.content.controls[0].visible =True
                 require_location.content.controls[1].visible =False
@@ -400,11 +400,11 @@ class Openfile:
             elif total_num_am["count"] ==0 and total_num_pm["count"] == 0:#AM,PM両方とも複数病棟が選択されていない場合
                 #am
                 require_location.content.controls[1].title.color = "red"
-                require_location.content.controls[1].leading = ft.Icon(ft.icons.HIGHLIGHT_OFF,color="red")
+                require_location.content.controls[1].leading = ft.Icon(ft.Icons.HIGHLIGHT_OFF,color="red")
                 require_location.content.controls[1].data = "false"
                 #pm
                 require_location.content.controls[2].title.color = "red"
-                require_location.content.controls[2].leading = ft.Icon(ft.icons.HIGHLIGHT_OFF,color="red")
+                require_location.content.controls[2].leading = ft.Icon(ft.Icons.HIGHLIGHT_OFF,color="red")
                 require_location.content.controls[2].data = "false"
                 require_location.content.controls[0].visible =True
                 require_location.content.controls[1].visible =True
