@@ -5,6 +5,8 @@ from flet.plotly_chart import PlotlyChart
 from handlers.chart.download_handler import Chart_Download_Handler
 from handlers.chart.period_handler import PeriodHandler
 import datetime
+import os
+import traceback
 import chardet
 from handlers.chart.preview_chart import PreviewChartHandler
 pd.set_option('display.max_columns', None) 
@@ -409,6 +411,7 @@ class Handlers_Chart:
             
         except Exception as e:
             print(f"予期しないエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成で予期しないエラー")
             # フォールバック処理
             try:
                 df = dataframe.copy() if dataframe is not None else pd.DataFrame()
@@ -431,7 +434,12 @@ class Handlers_Chart:
                     Handlers_Chart._handle_chart_error(chart_field, page, "データの読み込みに失敗しました")
             except Exception as fallback_error:
                 print(f"フォールバック処理も失敗: {fallback_error}")
-                Handlers_Chart._handle_chart_error(chart_field, page, "チャート生成に失敗しました")
+                Handlers_Chart._log_exception("チャート生成のフォールバックも失敗")
+                # 画面にも例外の種類と内容を出す（スクリーンショットだけで切り分けられるように）
+                Handlers_Chart._handle_chart_error(
+                    chart_field, page,
+                    f"チャート生成に失敗しました（{type(fallback_error).__name__}: {fallback_error}）",
+                )
         
 
         
@@ -525,6 +533,7 @@ class Handlers_Chart:
             
         except Exception as e:
             print(f"予期しないエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成で予期しないエラー")
             # フォールバック処理
             try:
                 df = dataframe.copy() if dataframe is not None else pd.DataFrame()
@@ -565,7 +574,12 @@ class Handlers_Chart:
                     Handlers_Chart._handle_chart_error(chart_field, page, "データの読み込みに失敗しました")
             except Exception as fallback_error:
                 print(f"フォールバック処理も失敗: {fallback_error}")
-                Handlers_Chart._handle_chart_error(chart_field, page, "チャート生成に失敗しました")
+                Handlers_Chart._log_exception("チャート生成のフォールバックも失敗")
+                # 画面にも例外の種類と内容を出す（スクリーンショットだけで切り分けられるように）
+                Handlers_Chart._handle_chart_error(
+                    chart_field, page,
+                    f"チャート生成に失敗しました（{type(fallback_error).__name__}: {fallback_error}）",
+                )
 
     @staticmethod
     def ComponentChart_for_self(dataframe, chart_field, page, parent_instance_self_df):
@@ -666,6 +680,7 @@ class Handlers_Chart:
             
         except Exception as e:
             print(f"予期しないエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成で予期しないエラー")
             # フォールバック処理
             try:
                 df = dataframe.copy() if dataframe is not None else pd.DataFrame()
@@ -717,7 +732,12 @@ class Handlers_Chart:
                     Handlers_Chart._handle_chart_error(chart_field, page, "データの読み込みに失敗しました")
             except Exception as fallback_error:
                 print(f"フォールバック処理も失敗: {fallback_error}")
-                Handlers_Chart._handle_chart_error(chart_field, page, "チャート生成に失敗しました")
+                Handlers_Chart._log_exception("チャート生成のフォールバックも失敗")
+                # 画面にも例外の種類と内容を出す（スクリーンショットだけで切り分けられるように）
+                Handlers_Chart._handle_chart_error(
+                    chart_field, page,
+                    f"チャート生成に失敗しました（{type(fallback_error).__name__}: {fallback_error}）",
+                )
     
     @staticmethod
     def _safe_parse_date(date_string, fallback=None):
@@ -785,6 +805,25 @@ class Handlers_Chart:
         except Exception as e:
             print(f"データ処理エラー: {e}")
             raise
+
+
+    @staticmethod
+    def _log_exception(context):
+        """
+        例外のトレースバックをホームディレクトリのログファイルへ追記する。
+
+        exe（ウィンドウ表示のみ）では print の出力が見えないため、
+        チャート生成に失敗したときの原因を後から追えるようにする。
+        ログ書き込み自体が失敗してもアプリを止めないよう、例外は握りつぶす。
+        ログファイル: ~/daily-report-error.log
+        """
+        try:
+            log_path = os.path.join(os.path.expanduser("~"), "daily-report-error.log")
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(f"\n[{datetime.datetime.now().isoformat()}] {context}\n")
+                f.write(traceback.format_exc())
+        except Exception:
+            pass
 
     @staticmethod
     def _handle_chart_error(chart_field, page, error_message="エラーが発生しました"):
