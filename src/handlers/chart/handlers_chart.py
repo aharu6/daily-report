@@ -30,7 +30,8 @@ def _ensure_ascii_plotlyjs_path():
     try:
         import plotly.io as pio
 
-        current = pio.defaults.plotlyjs
+        # defaults.plotlyjs は未設定時 None で、実際のパスは scope 側にある
+        current = pio.kaleido.scope.plotlyjs
         if not current or current.isascii():
             return
         public_dir = os.environ.get("PUBLIC") or r"C:\Users\Public"
