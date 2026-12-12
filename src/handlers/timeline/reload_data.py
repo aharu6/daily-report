@@ -6,7 +6,7 @@ from handlers.timeline.handlers import Handlers
 import re
 import json
 from handlers.timeline.make_popup import MakePopup
-from handlers.timeline.task_constants import is_counter_hidden_task
+from handlers.timeline.task_constants import is_counter_hidden_task, SUMMARY_TASK, SUMMARY_DESTINATIONS
 #ドロワーを展開する
 #保管しているデータを取得して表示する
 #右側にtimeline適用用のボタンを合わせて表示する
@@ -316,15 +316,15 @@ class ReloadDataHandler:
                                 },
                             ),
                             ft.PopupMenuButton(
-                                items = [
-                                    MakePopup.add_popup(
-                                        time = load_data[key]["time"],update_location_data=update_location_data,
-                                        num = i,columns = columns,page = page,
-                                        radio_selected_data=radio_selected_data,
-                                        date=date,
-                                        
-                                        ), 
-                                    ],
+                                items = MakePopup.add_popup(
+                                    time = load_data[key]["time"],update_location_data=update_location_data,
+                                    num = i,columns = columns,page = page,
+                                    radio_selected_data=radio_selected_data,
+                                    date=date,
+                                    task=load_data[key]["task"],
+                                    comment_dict=comment_dict,
+                                    initial_destination=load_data[key]["comment"],
+                                ),
                                 icon = ft.Icons.MORE_VERT,
                                 tooltip = "編集",
                                 icon_size = 20,
@@ -370,6 +370,15 @@ class ReloadDataHandler:
                     #カウンターの再表示
                     case _:
                         columns[i].content.content.controls.append(Handlers.create_counter(load_data[key]["time"],count_dict))
+                        if load_data[key]["task"] == SUMMARY_TASK:
+                            # 宛先表示の場所（controls[5]）。保存済み宛先があれば表示する
+                            destination = load_data[key]["comment"]
+                            columns[i].content.content.controls.append(
+                                ft.Container(
+                                    ft.Text(destination.replace("のサマリー", ""), size=10)
+                                    if destination in SUMMARY_DESTINATIONS else None
+                                )
+                            )
                         #カウンターデータの再表示
                         #１以上の場合には表示する
                         if load_data[key]["count"] >0:

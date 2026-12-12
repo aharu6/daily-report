@@ -1,5 +1,6 @@
 import flet as ft
 from models.models import DataModel
+from .task_constants import SUMMARY_TASK, SUMMARY_DESTINATIONS
 class MakePopup:
     @staticmethod
     #選択した病棟名を取得し、ラジオボタンのメニューを作成する
@@ -30,29 +31,72 @@ class MakePopup:
     
     @staticmethod
     def add_popup(time, update_location_data, num, columns,page,radio_selected_data,date,
+                  task=None, comment_dict=None, initial_destination=None,
                 ):
-        # 午前と午後の判別
-        pop_up = ft.PopupMenuItem(
-            content = ft.RadioGroup(
-                ft.Column(
-                    controls=[]
-                ),
-                data={"time": time},
-                on_change=lambda e: MakePopup.radio_click(
-                    e=e, time=time, update_location_data=update_location_data, num=num, columns=columns,page=page,
-                    radio_selected_data=radio_selected_data,
-                    date=date
-                    )
-                
+        """
+        ⋮ポップアップの項目リストを作る。
+
+        1つ目は病棟選択（中身は pop_up_reload が開くたびに詰める）。
+        薬剤サマリー作成のときだけ、2つ目に宛先選択（#426）を足す。
+        宛先は comment_dict[time]["comment"] に文言そのままを記録し、
+        保存時に comment 列へ書き出される。
+        initial_destination は読み込み時に保存済みの comment を渡すためのもの。
+        """
+        items = [
+            ft.PopupMenuItem(
+                content = ft.RadioGroup(
+                    ft.Column(
+                        controls=[]
+                    ),
+                    data={"time": time},
+                    on_change=lambda e: MakePopup.radio_click(
+                        e=e, time=time, update_location_data=update_location_data, num=num, columns=columns,page=page,
+                        radio_selected_data=radio_selected_data,
+                        date=date
+                        )
+
+                )
             )
-        )
-    
-            
-        
-        
-        # 何かは追加しておかないとreload機能が機能しない
-        # popupmenuitem のみ追加しておく
-        return pop_up
+        ]
+
+        if task == SUMMARY_TASK and comment_dict is not None:
+            items.append(
+                ft.PopupMenuItem(
+                    content = ft.RadioGroup(
+                        ft.Column(
+                            controls=[
+                                ft.Text("宛先"),
+                                *[
+                                    ft.Radio(value=destination, label=destination)
+                                    for destination in SUMMARY_DESTINATIONS
+                                ],
+                            ]
+                        ),
+                        value=initial_destination if initial_destination in SUMMARY_DESTINATIONS else None,
+                        data={"time": time},
+                        on_change=lambda e: MakePopup.destination_click(
+                            e=e, time=time, num=num, columns=columns, page=page,
+                            comment_dict=comment_dict,
+                        ),
+                    )
+                )
+            )
+
+        return items
+
+    @staticmethod
+    def destination_click(e, time, num, columns, page, comment_dict):
+        """宛先ラジオが選ばれたら comment_dict へ記録し、カラム下部に宛先を表示する。"""
+        destination = e.control.value
+        comment_dict[time] = {"comment": destination}
+        # カラムの controls[5] が宛先表示用の場所（カウンターの次）
+        try:
+            columns[num].content.content.controls[5].content = ft.Text(
+                destination.replace("のサマリー", ""), size=10
+            )
+        except (IndexError, AttributeError):
+            pass
+        page.update()
     
     #再描画用の読み込みハンドラ
     #reloadボタンは不要

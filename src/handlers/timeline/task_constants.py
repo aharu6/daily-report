@@ -25,3 +25,12 @@ COUNTER_HIDDEN_TASKS = (
 
 def is_counter_hidden_task(task: str) -> bool:
     return task in COUNTER_HIDDEN_TASKS
+
+# 薬剤サマリー作成の宛先（#426）。comment 列へこの文言を記録し、
+# 集計側（Aggretion_tool_py）が宛先別に数える。
+SUMMARY_TASK = "薬剤サマリー作成"
+SUMMARY_DESTINATIONS = (
+    "保険薬局宛のサマリー",
+    "病院宛のサマリー",
+    "介護施設宛のサマリー",
+)

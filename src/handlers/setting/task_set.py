@@ -94,17 +94,15 @@ class Set_Default_task:
                                     },
                                 ),
                                 ft.PopupMenuButton(
-                                    items = [
-                                        MakePopup.add_popup(
-                                            time=time_str,
-                                            update_location_data=update_location_data,
-                                            num=num,
-                                            columns = columns,
-                                            page=page,
-                                            radio_selected_data=radio_selected_data,
-                                            date=date,
-                                        )
-                                    ],
+                                    items = MakePopup.add_popup(
+                                        time=time_str,
+                                        update_location_data=update_location_data,
+                                        num=num,
+                                        columns = columns,
+                                        page=page,
+                                        radio_selected_data=radio_selected_data,
+                                        date=date,
+                                    ),
                                     tooltip= "編集",
                                     icon=ft.Icons.MORE_VERT,
                                     icon_size=20,
