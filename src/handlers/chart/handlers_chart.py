@@ -6,11 +6,45 @@ from handlers.chart.download_handler import Chart_Download_Handler
 from handlers.chart.period_handler import PeriodHandler
 import datetime
 import os
+import shutil
 import traceback
 import chardet
 from handlers.chart.preview_chart import PreviewChartHandler
 pd.set_option('display.max_columns', None) 
 pd.set_option('display.max_rows', None)
+
+
+def _ensure_ascii_plotlyjs_path():
+    """
+    kaleido に渡す plotly.js のパスを英字のみのパスに逃がす。
+
+    exe 実行時は一時フォルダ（%TEMP% 配下）に展開されるため、
+    ユーザープロファイル名に日本語が含まれると plotly.js のパスにも
+    日本語が入り、kaleido 実行ファイルが
+    "--plotlyjs argument is not a valid URL or file path" で失敗する
+    （2026-12-12 実機で確認）。
+    その場合だけ plotly.js を英字パスの場所（%PUBLIC% 配下）へ
+    コピーし、kaleido の参照先をそちらへ切り替える。
+    失敗してもアプリを止めないよう、例外は握りつぶす。
+    """
+    try:
+        import plotly.io as pio
+
+        current = pio.defaults.plotlyjs
+        if not current or current.isascii():
+            return
+        public_dir = os.environ.get("PUBLIC") or r"C:\Users\Public"
+        dest_dir = os.path.join(public_dir, "daily-report")
+        os.makedirs(dest_dir, exist_ok=True)
+        dest = os.path.join(dest_dir, "plotly.min.js")
+        if not os.path.exists(dest) or os.path.getsize(dest) != os.path.getsize(current):
+            shutil.copyfile(current, dest)
+        pio.defaults.plotlyjs = dest
+    except Exception:
+        pass
+
+
+_ensure_ascii_plotlyjs_path()
 
 # 定数定義
 MINUTES_PER_RECORD = 15  # 1レコードあたりの分数
@@ -399,14 +433,17 @@ class Handlers_Chart:
 
         except ValueError as e:
             print(f"データエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータエラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データエラー: {str(e)}")
             
         except pd.errors.EmptyDataError:
             print("空のデータフレームエラー")
+            Handlers_Chart._log_exception("チャート生成で空データエラー")
             Handlers_Chart._handle_chart_error(chart_field, page, "データが空です")
             
         except KeyError as e:
             print(f"必要な列が見つかりません: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータ列エラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データ列エラー: {str(e)}")
             
         except Exception as e:
@@ -525,10 +562,12 @@ class Handlers_Chart:
 
         except ValueError as e:
             print(f"データエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータエラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データエラー: {str(e)}")
             
         except KeyError as e:
             print(f"必要な列が見つかりません: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータ列エラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データ列エラー: {str(e)}")
             
         except Exception as e:
@@ -668,10 +707,12 @@ class Handlers_Chart:
 
         except ValueError as e:
             print(f"データエラー: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータエラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データエラー: {str(e)}")
             
         except KeyError as e:
             print(f"必要な列が見つかりません: {e}")
+            Handlers_Chart._log_exception("チャート生成でデータ列エラー")
             Handlers_Chart._handle_chart_error(chart_field, page, f"データ列エラー: {str(e)}")
             
         except ZeroDivisionError as e:
