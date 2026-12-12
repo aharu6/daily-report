@@ -5,7 +5,7 @@ from .color_handlers import ColorHandlers
 from flet import BoxShape
 from .make_popup import MakePopup
 from .counter_handlers import CounterHandlers
-from .task_constants import is_counter_hidden_task
+from .task_constants import is_counter_hidden_task, SUMMARY_TASK
 
 class DragHandlers:
     @staticmethod
@@ -110,17 +110,17 @@ class DragHandlers:
                     },
                 ),
                 ft.PopupMenuButton(
-                    items=[
-                        MakePopup.add_popup(
-                            time=e.control.data["time"],
-                            update_location_data=update_location_data,
-                            num=e.control.data["num"],
-                            columns=columns,
-                            page=page,
-                            radio_selected_data=radio_selected_data,
-                            date=date,
-                        ),
-                    ],
+                    items=MakePopup.add_popup(
+                        time=e.control.data["time"],
+                        update_location_data=update_location_data,
+                        num=e.control.data["num"],
+                        columns=columns,
+                        page=page,
+                        radio_selected_data=radio_selected_data,
+                        date=date,
+                        task=key,
+                        comment_dict=comment_dict,
+                    ),
                     tooltip="編集",
                     icon=ft.Icons.MORE_VERT,
                     icon_size=20,
@@ -153,6 +153,12 @@ class DragHandlers:
         match key:
             case "その他":
                 e.control.content.controls.append(comments[e.control.data["num"]])
+            case task_name if task_name == SUMMARY_TASK:
+                # カウンター（controls[4]）の次に宛先表示の場所（controls[5]）を置く
+                e.control.content.controls.append(
+                    CounterHandlers.create_counter(e.control.data["time"], count_dict)
+                )
+                e.control.content.controls.append(ft.Container())
             case task_name if is_counter_hidden_task(task_name):
                 pass
             case _:

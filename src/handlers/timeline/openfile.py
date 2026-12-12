@@ -5,7 +5,7 @@ import re
 from handlers.timeline.handlers import Handlers
 import json
 from handlers.timeline.make_popup import MakePopup
-from handlers.timeline.task_constants import is_counter_hidden_task
+from handlers.timeline.task_constants import is_counter_hidden_task, SUMMARY_TASK, SUMMARY_DESTINATIONS
 from handlers.timeline.handdrag_will_accept import Add_will_accept
 from handlers.timeline.drag_leave import DragLeave
 #csvファイル読み込みハンドラ
@@ -133,13 +133,14 @@ class Openfile:
                                     },
                                 ),
                                 ft.PopupMenuButton(
-                                    items = [
-                                        MakePopup.add_popup(
-                                            time = csv_file.at[i,"time"],update_location_data=update_location_data,
-                                            num = i,columns = columns,page=page,
-                                            radio_selected_data = radio_selected_data,date=date
-                                        ),
-                                    ],
+                                    items = MakePopup.add_popup(
+                                        time = csv_file.at[i,"time"],update_location_data=update_location_data,
+                                        num = i,columns = columns,page=page,
+                                        radio_selected_data = radio_selected_data,date=date,
+                                        task=csv_file.at[i,"task"],
+                                        comment_dict=comment_dict,
+                                        initial_destination=csv_file.at[i,"comment"],
+                                    ),
                                     icon = ft.Icons.MORE_VERT,
                                     tooltip = "編集",
                                     icon_size = 20,
@@ -178,6 +179,15 @@ class Openfile:
                         #カウンターの再表示
                         case _:
                             columns[i].content.content.controls.append(Handlers.create_counter(e= csv_file.at[i,"time"],count_dict=count_dict))
+                            if csv_file.at[i,"task"] == SUMMARY_TASK:
+                                # 宛先表示の場所（controls[5]）。保存済み宛先があれば表示する
+                                destination = csv_file.at[i,"comment"]
+                                columns[i].content.content.controls.append(
+                                    ft.Container(
+                                        ft.Text(destination.replace("のサマリー", ""), size=10)
+                                        if destination in SUMMARY_DESTINATIONS else None
+                                    )
+                                )
                             #カウンターデータの再表示
                             #1以上の場合には表示する
                             if csv_file.at[i,"count"] > 0:
