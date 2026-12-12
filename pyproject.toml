@@ -14,5 +14,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    # Flet 0.28 では CLI が flet-cli パッケージに分離され、extra なしの
+    # flet だけでは `flet pack` が動かない（pip の無い uv venv では
+    # 自動インストールに失敗して exit 1 になる）。exe ビルド用に
+    # cli / desktop extra を dev 依存として明示する。
+    "flet[cli,desktop]==0.28.3",
     "pyinstaller>=6.19.0",
 ]
