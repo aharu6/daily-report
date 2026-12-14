@@ -48,7 +48,7 @@ class SelectDirectoryHandler:
                 start_day_field.update()
             )
         )
-        start_day = ft.ElevatedButton(
+        start_day = ft.Button(
             "開始日",
             on_click=lambda e: page.open(start_day_picker)
         )
@@ -60,7 +60,7 @@ class SelectDirectoryHandler:
                 end_day_field.update()
             )
         )
-        end_day = ft.ElevatedButton(
+        end_day = ft.Button(
             "終了日",
             on_click=lambda e: page.open(end_day_picker)
         )
@@ -92,7 +92,7 @@ class SelectDirectoryHandler:
 
             df_ready_message = ft.Text("選択したファイルを集計する準備ができました。集計を開始することができます。", color=ft.Colors.GREEN,visible = False)
             file_filer_content.tabs[0].content.controls = [
-                ft.ElevatedButton("集計準備開始"),
+                ft.Button("集計準備開始"),
                 df_ready_message,
             ]
             am_locations=ft.ResponsiveRow(
@@ -141,7 +141,7 @@ class SelectDirectoryHandler:
                 pm_locations,
                 #絞り込むのsubmitボタン,
                 filtering_loading,
-                ft.ElevatedButton(
+                ft.Button(
                     "絞り込み",
                     on_click=lambda e:SelectDirectoryHandler.filter_files(
                         startDay=start_day_field,

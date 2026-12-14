@@ -115,4 +115,4 @@ def main(page: ft.Page):
     page.go("/")
 
 
-ft.app(main)
+ft.run(main)

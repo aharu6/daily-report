@@ -46,7 +46,7 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
@@ -101,7 +101,7 @@ class Handlers_analyze:
                     for row in task_count.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -158,7 +158,7 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -216,7 +216,7 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
@@ -262,7 +262,7 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
@@ -286,7 +286,7 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -337,7 +337,7 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -398,7 +398,7 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -514,7 +514,7 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
@@ -618,7 +618,7 @@ class Handlers_analyze:
                 
                         ]
                     ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",

@@ -224,7 +224,7 @@ class TimelinePage:
                 ]
             )
         )
-        self.temp_save_button = ft.ElevatedButton(
+        self.temp_save_button = ft.Button(
             text = "一時保存",
             on_click = lambda e: Temp_Save.on_save(
                 e=e,
@@ -265,7 +265,7 @@ class TimelinePage:
                 ft.Text("保存が完了しました", color="green", visible=False),
             ]
         ))
-        self.save_button = ft.ElevatedButton(
+        self.save_button = ft.Button(
             text="保存", on_click=lambda e: self.select_directory.get_directory_path()
         )
         
@@ -320,7 +320,7 @@ class TimelinePage:
                                         bgcolor=ft.Colors.WHITE),
                                     height=110,
                                     bgcolor=Handlers.change_color(kind["task"]),
-                                    border_radius=ft.border_radius.only(top_left = 10,bottom_right = 10),
+                                    border_radius=ft.BorderRadius.only(top_left = 10,bottom_right = 10),
                                 ),
                                 data={"task": kind},
                             ),
@@ -536,13 +536,13 @@ class TimelinePage:
         
         #スクロールボタンを実装してみる
         #コンテンツの左移動するボタン
-        self.backscrollButton = ft.ElevatedButton(
+        self.backscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_BACK_IOS),
             width = 450,
             on_click = lambda _:self.TimeLine.scroll_to(delta = -100,duration = 200)
         )
         #コンテンツ右移動まで移動するボタン
-        self.forwardscrollButton = ft.ElevatedButton(
+        self.forwardscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_FORWARD_IOS),
             width = 450,
             on_click  = lambda _ :self.TimeLine.scroll_to(delta = 100,duration = 200) #self.TimeLine.scroll_to(delta = 40,duration = 200)
@@ -688,7 +688,7 @@ class TimelinePage:
                 on_change=lambda e: Handlers.change_choice_button(
                 e, self.selectColumns, self.page
                 ),
-                padding=ft.padding.symmetric(0, 10),
+                padding=ft.Padding.symmetric(vertical=0, horizontal=10),
                 controls=[
                 ft.Text("病棟担当者"),
                 ft.Text("1,2F"),
@@ -698,7 +698,7 @@ class TimelinePage:
                 ft.Text("DI担当者"),
                 ],
             ),
-            alignment=ft.alignment.center,
+            alignment=ft.Alignment.CENTER,
             )
 
         load_csvfile =ft.FilePicker(

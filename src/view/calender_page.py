@@ -94,7 +94,7 @@ class CalenderPage:
         self.page.update()
         
         # フォルダ読み込みボタン
-        read_folder_button = ft.ElevatedButton(
+        read_folder_button = ft.Button(
             text="読み込むフォルダを選択",
             on_click=lambda _: file_picker.get_directory_path(),
             icon=ft.Icons.FOLDER_OPEN,

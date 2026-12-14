@@ -224,7 +224,7 @@ class ReloadDataHandler:
                                 width = 50,
                                 height = 50,
                                 border_radius = 50,
-                                alignment=ft.alignment.top_center,
+                                alignment=ft.Alignment.TOP_CENTER,
                             ),
                         ],
                         
@@ -306,7 +306,7 @@ class ReloadDataHandler:
                                     width = 50,
                                     height = 130,
                                     bgcolor = Handlers.change_color(load_data[key]["task"]),
-                                    border_radius=ft.border_radius.only(top_left = 5,bottom_left=5),
+                                    border_radius=ft.BorderRadius.only(top_left = 5,bottom_left=5),
                                     shape=BoxShape.RECTANGLE,
                                 ),
                                 data = {

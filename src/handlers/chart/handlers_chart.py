@@ -158,7 +158,7 @@ class Handlers_Chart:
     @staticmethod
     def _create_download_button(page, chart, chart_name):
         """ダウンロードボタンを作成するヘルパーメソッド"""
-        return ft.ElevatedButton(
+        return ft.Button(
             "保存",
             icon=ft.Icons.DOWNLOAD,
             tooltip=ft.Tooltip("グラフを保存"),

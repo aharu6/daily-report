@@ -14,7 +14,7 @@ class CreateCalendar:
                 ft.Text(day, size=20, weight=ft.FontWeight.BOLD,text_align=ft.TextAlign.CENTER),
                 height=cell_height,
                 width=cell_width,
-                alignment=ft.alignment.center,
+                alignment=ft.Alignment.CENTER,
                 bgcolor=ft.Colors.WHITE,  # 曜日部分の背景色
                 ) for day in weekdays],
             alignment=ft.MainAxisAlignment.CENTER,
@@ -47,7 +47,7 @@ class CreateCalendar:
                         content=ft.Text(str(date.day), size=20),
                         width=cell_width,
                         height=cell_height,
-                        alignment=ft.alignment.center,
+                        alignment=ft.Alignment.CENTER,
                         bgcolor=ft.Colors.WHITE,
                         data={"date": f"{year}-{month:01d}-{day_number:01d}"}  # 日付をデータ属性として保存
                     ))
@@ -56,7 +56,7 @@ class CreateCalendar:
                         content=ft.Text(""),
                         width=cell_width,
                         height=cell_height,
-                        alignment=ft.alignment.center,
+                        alignment=ft.Alignment.CENTER,
                         bgcolor=ft.Colors.WHITE,
                     ))
             calendar_cells.append(ft.Row(week_cells, alignment=ft.MainAxisAlignment.CENTER))
