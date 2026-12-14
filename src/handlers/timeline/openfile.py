@@ -243,7 +243,7 @@ class Openfile:
                     comment_dict[csv_file.at[i,"time"]] = {"comment":csv_file.at[i,"comment"]}            
             #カレンダーの更新
             update_date = csv_file["date"].unique()[0]
-            calender.text = update_date
+            calender.content = update_date
             calender.data = update_date
 
             #薬剤師名の再表示

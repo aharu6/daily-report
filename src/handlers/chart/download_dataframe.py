@@ -5,29 +5,28 @@ class DataframeDownloadHandler:
         pass
 
     @staticmethod
-    def open_directory_for_dataframe(page,dataframe,name):
+    async def open_directory_for_dataframe(page,dataframe,name):
         print(dataframe)
         #保存先を指定
         #フォルダを開く
-        select_directory=ft.FilePicker(
-            on_result=lambda e:DataframeDownloadHandler.download_dataframe(
+        # Flet 1.x の FilePicker はサービスで、結果は await で直接返る
+        picker = ft.FilePicker()
+        directory_path = await picker.get_directory_path()
+        if directory_path:
+            DataframeDownloadHandler.download_dataframe(
                 dataframe=dataframe,
                 file_name=name,
-                selectdirectory=select_directory,
+                directory_path=directory_path,
                 )
-        )
-        page.overlay.append(select_directory)
-        page.update()
-        select_directory.get_directory_path()
 
     @staticmethod
-    def download_dataframe(dataframe,file_name,selectdirectory):
+    def download_dataframe(dataframe,file_name,directory_path):
         today = datetime.date.today()
-        if selectdirectory.result:
+        if directory_path:
             try:
                 import os
                 file_path=os.path.join(
-                    selectdirectory.result.path,
+                    directory_path,
                     f'{today.strftime("%Y%m%d")}_{file_name}.csv'
                 )
                 dataframe.to_csv(file_path, index=False, encoding="utf-8-sig")

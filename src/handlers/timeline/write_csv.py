@@ -33,7 +33,7 @@ class WriteCSVHandler:
         phName,
         page,
         comment_dict,
-        select_directory,
+        directory_path,
         save_error_message,
         require_location,
         require_name,
@@ -298,21 +298,20 @@ class WriteCSVHandler:
                 # csvファイルは書き出さずにエラーメッセージのみ表示に再設定する
                 require_name.visible = True
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("名前を選択してください"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
             elif check_locate_data == False:
                 #csvファイルは書き出さずにエラーメッセージのみ表示に再設定する
                 require_location.visible = True
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("複数の病棟が選択されている時間帯があります。病棟は1つのみ選択してください。"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
             elif (
-                select_directory.result
-                and select_directory.result.path
+                directory_path
                 and phName.value
                 and list_am_location_data
                 and list_pm_location_data
@@ -320,7 +319,7 @@ class WriteCSVHandler:
             ):
                 try:
                     file_path = (
-                        select_directory.result.path
+                        directory_path
                         + f"/{date}"
                         + f"{phName.value}"
                         + ".csv"

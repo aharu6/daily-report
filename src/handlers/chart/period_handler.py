@@ -7,6 +7,6 @@ class PeriodHandler:
         #日付更新
         date=dp_event.data
         date=date.split("T")[0]
-        e.control.text=date
+        e.control.content=date
         e.control.update()
 

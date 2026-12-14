@@ -2,7 +2,7 @@ import tempfile
 import webbrowser
 import os
 import flet as ft
-from flet.plotly_chart import PlotlyChart
+from flet_charts import PlotlyChart
 class PreviewChartHandler:
     @staticmethod
     #flet の内蔵ダイアログを使用した拡大表示
@@ -13,8 +13,8 @@ class PreviewChartHandler:
                 content=chart,
             ),
             actions=[
-                ft.TextButton("Close",on_click=lambda e: page.close(dialog))
+                ft.TextButton("Close",on_click=lambda e: page.pop_dialog())
             ],
             modal=True
         )
-        page.open(dialog)
+        page.show_dialog(dialog)

@@ -12,8 +12,8 @@ class DateComponent:
 
     def create(self):
         return ft.TextButton(
-            text=f"{self.today.year}/{self.today.month}/{self.today.day}",
-            on_click=lambda e: self.page.open(
+            f"{self.today.year}/{self.today.month}/{self.today.day}",
+            on_click=lambda e: self.page.show_dialog(
                 ft.DatePicker(
                     on_change=self.handle_change,
                 )
@@ -46,7 +46,6 @@ class EndDrawer:
 
     def create(self):
         return ft.NavigationDrawer(
-            position=ft.NavigationDrawerPosition.END,
             controls=[],
         )
 
@@ -58,7 +57,6 @@ class ReloadDrawer:
 
     def create(self):
         return ft.NavigationDrawer(
-            position=ft.NavigationDrawerPosition.END,
             controls=[
                 ft.Container(
                     ft.ListTile(title=ft.Text("この端末に保管されているデータ"))

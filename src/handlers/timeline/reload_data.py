@@ -41,7 +41,7 @@ class ReloadDataHandler:
         total_num_pm,
         ):
         import json
-        page.open(drawer)
+        page.show_end_drawer()
         #保存しているデータを読み出す
         #write csv時の保存名：timeline_data
         try:
@@ -152,7 +152,7 @@ class ReloadDataHandler:
         #適応に最初のkey
         key_for_reload = list(load_data.keys())[0]
         update_date = load_data[key_for_reload]["date"]
-        calender.text = update_date
+        calender.content = update_date
         calender.data = update_date 
         
         #薬剤師名の再表示
@@ -179,9 +179,9 @@ class ReloadDataHandler:
             if not isinstance(load_radio_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("保存済みの単一選択データが読み込めませんでした。開く操作を中止しました"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
         
         location_raw = storage.get("location_data")
@@ -200,9 +200,9 @@ class ReloadDataHandler:
             if not isinstance(load_location_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("保存済みの病棟データが読み込めませんでした。開く操作を中止しました"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
         
         

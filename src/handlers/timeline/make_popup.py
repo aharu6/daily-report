@@ -8,7 +8,6 @@ class MakePopup:
     def make_popup(e,page):
         e.control.items.append(
             ft.PopupMenuItem(
-                text = "item5",
                 content = ft.Column(
                     controls = [
                         ft.RadioGroup(

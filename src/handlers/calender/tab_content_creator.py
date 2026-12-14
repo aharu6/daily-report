@@ -195,7 +195,7 @@ class TabContentCreator:
             tab_calendar.update()
 
         update_button = ft.Button(
-            text="更新",
+            "更新",
             icon=ft.Icons.REFRESH,
             on_click=update_card_calendar,
         )
