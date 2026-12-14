@@ -3,8 +3,13 @@ from flet import View
 import asyncio
 from handlers import handlersMain
 from handlers.setting.handlers_setting import Handlers_setting
+from storage import storage
 # main
-def main(page: ft.Page):
+async def main(page: ft.Page):
+
+    # 端末保存データをキャッシュに読み込む（旧 client_storage の置き換え）。
+    # これより前に storage.get を呼ぶと常に None になるため最初に行う。
+    await storage.load()
 
     page.title = "業務見える化日誌"
     page.window.width = 1400

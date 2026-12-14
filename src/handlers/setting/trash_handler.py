@@ -1,4 +1,5 @@
 import json
+from storage import storage
 import datetime
 #設定ページ読み込み時に30日経過したゴミ箱データは削除する
 #delete_dragデータは設定ページと紐づいている
@@ -6,16 +7,16 @@ class TrashDataHandler:
     @staticmethod
     def delete_trash_data(page):
         try:
-            drag_data=page.client_storage.get("delete_drag")
+            drag_data=storage.get("delete_drag")
             load=json.loads(drag_data)
         except:
             load={}
         try:
-            location_data=json.loads(page.client_storage.get("delete_location"))
+            location_data=json.loads(storage.get("delete_location"))
         except:
             location_data={}
         try:
-            radio_data=json.loads(page.client_storage.get("delete_radio"))
+            radio_data=json.loads(storage.get("delete_radio"))
         except:
             radio_data={}
         try:
@@ -45,8 +46,8 @@ class TrashDataHandler:
                 except:
                     pass
                         
-            page.client_storage.set("delete_drag",json.dumps(load))
-            page.client_storage.set("delete_location",json.dumps(location_data))
-            page.client_storage.set("delete_radio",json.dumps(radio_data))
+            storage.set("delete_drag",json.dumps(load))
+            storage.set("delete_location",json.dumps(location_data))
+            storage.set("delete_radio",json.dumps(radio_data))
         except:
             pass

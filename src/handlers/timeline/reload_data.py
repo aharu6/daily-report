@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from flet import BoxShape
 from handlers.timeline.handdrag_will_accept import Add_will_accept
 from handlers.timeline.drag_leave import DragLeave
@@ -44,7 +45,7 @@ class ReloadDataHandler:
         #保存しているデータを読み出す
         #write csv時の保存名：timeline_data
         try:
-            load_data = page.client_storage.get("timeline_data")
+            load_data = storage.get("timeline_data")
         except:
             load_data = {}
         try:
@@ -162,7 +163,7 @@ class ReloadDataHandler:
         #name_dateにて紐づける中から取り出す
         load_data_key=f"{update_date}_{update_phName}"
         #病棟単数選択（radiobutton）での再表示,保存データの読み出し
-        radio_raw = page.client_storage.get("radio_selected_data")
+        radio_raw = storage.get("radio_selected_data")
         if radio_raw is None:
             # 保存データなし（初回）→ 空でよい
             load_radio_data={}
@@ -174,7 +175,7 @@ class ReloadDataHandler:
                     load_radio_data=json.loads(radio_raw)
                     break
                 except:
-                    radio_raw = page.client_storage.get("radio_selected_data")
+                    radio_raw = storage.get("radio_selected_data")
             if not isinstance(load_radio_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、
@@ -183,7 +184,7 @@ class ReloadDataHandler:
                 page.open(snack_bar)
                 return
         
-        location_raw = page.client_storage.get("location_data")
+        location_raw = storage.get("location_data")
         if location_raw is None:
             # 保存データなし（初回）→ 空でよい
             load_location_data = {}
@@ -195,7 +196,7 @@ class ReloadDataHandler:
                     load_location_data = json.loads(location_raw)
                     break
                 except:
-                    location_raw = page.client_storage.get("location_data")
+                    location_raw = storage.get("location_data")
             if not isinstance(load_location_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、

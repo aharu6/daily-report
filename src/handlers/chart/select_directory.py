@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from handlers.chart.handlers_chart import Handlers_Chart
 import os
 import re
@@ -19,7 +20,7 @@ class SelectDirectoryHandler:
     def get_directory_result(e:ft.FilePickerResultEvent,page,card,parent_instance,selected_files,file_filer_content):
         Handlers_Chart.show_progress_bar(card,parent_instance.page)
         if e.path:
-            page.client_storage.set("selected_directory", e.path)
+            storage.set("selected_directory", e.path)
             page.update()
             print(f"Selected directory: {e.path}")
             select_directory_path=e.path

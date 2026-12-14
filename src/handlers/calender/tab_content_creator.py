@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 import datetime
 from .create_calendar import CreateCalendar
 from .update_card import UpdateCard
@@ -28,7 +29,7 @@ class TabContentCreator:
         if label == "個人名絞り込み":
             if not schedule_data:
                 try:
-                    schedule_data = page.client_storage.get("schedule_data")
+                    schedule_data = storage.get("schedule_data")
                     if schedule_data is None:
                         schedule_data = []
                     else:

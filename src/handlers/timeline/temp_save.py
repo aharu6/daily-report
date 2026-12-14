@@ -1,12 +1,13 @@
 #端末に保存するだけのボタンを作成する
 #保存したらメッセージを表示する
 import json
+from storage import storage
 from handlers.timeline.hide_message import HideMessageHandler
 from handlers.timeline.dropdown_handlers import DropdownHandlers
 from datetime import datetime
 class Temp_Save:
     @staticmethod
-    def on_save(
+    async def on_save(
         e,
         times,
         amTime,
@@ -122,7 +123,7 @@ class Temp_Save:
         except:
             data_key = f"{date}_NoName"
         
-        old_data = page.client_storage.get("timeline_data")
+        old_data = storage.get("timeline_data")
         if old_data is None:
             # 初回（保存データなし）→ 空から開始してよい
             save_data = {}
@@ -135,7 +136,7 @@ class Temp_Save:
                     save_data = json.loads(old_data)
                     break
                 except:
-                    old_data = page.client_storage.get("timeline_data")
+                    old_data = storage.get("timeline_data")
             if save_data is None:
                 # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                 message.content.controls[0].visible = False
@@ -155,7 +156,7 @@ class Temp_Save:
         #変更後のデータを保管する
         #コメントのデータが入っている？
         #save_client_storageの時はwill_acceptを変換する前の状態にて保存すれば読み込み時に再度変換する必要なく楽かも
-        page.client_storage.set(
+        storage.set(
             "timeline_data", json.dumps(save_data, ensure_ascii=False)
             )
         # 未登録の名前なら端末の名前リストへ登録する（#323）
@@ -164,7 +165,7 @@ class Temp_Save:
         #locateデータ（全体選択）は別に保管しておく
             #初期ベースの作成
             #紐付けはdate_nameのdata_keyにて共通させる
-        pre_old_location_data = page.client_storage.get("location_data")
+        pre_old_location_data = storage.get("location_data")
         if pre_old_location_data is None:
             # 初回（保存データなし）→ 新規作成してよい
             dict_location_data = {
@@ -181,7 +182,7 @@ class Temp_Save:
                     old_location_data = json.loads(pre_old_location_data)
                     break
                 except:
-                    pre_old_location_data = page.client_storage.get("location_data")
+                    pre_old_location_data = storage.get("location_data")
             if old_location_data is None:
                 # それでも読み込めない場合は上書きせず、ユーザーに確認と再保存を促す
                 message.content.controls[0].visible = False
@@ -201,12 +202,12 @@ class Temp_Save:
         dict_location_data[data_key]["locate_PM"] = [
             control.label for control in custumDrawerPm.content.controls if control.value
         ]
-        page.client_storage.set(
+        storage.set(
             "location_data",
             json.dumps(dict_location_data, ensure_ascii=False)
         )
         #radio_selected_dataの保存
-        preload = page.client_storage.get("radio_selected_data")
+        preload = storage.get("radio_selected_data")
         if preload is None:
             # 初回（保存データなし）→ 空から開始してよい
             load_radio_data = {}
@@ -218,7 +219,7 @@ class Temp_Save:
                     load_radio_data = json.loads(preload)
                     break
                 except:
-                    preload = page.client_storage.get("radio_selected_data")
+                    preload = storage.get("radio_selected_data")
             if load_radio_data is None:
                 # それでも読み込めない場合は上書きせず、ユーザーに確認と再保存を促す
                 message.content.controls[0].visible = False
@@ -234,10 +235,14 @@ class Temp_Save:
         selected_data = {data_key:radio_selected_data}
         #新規データを結合
         marge_radio_dict=load_radio_data|selected_data
-        page.client_storage.set("radio_selected_data", json.dumps(marge_radio_dict, ensure_ascii=False))
+        storage.set("radio_selected_data", json.dumps(marge_radio_dict, ensure_ascii=False))
 
                     
         
+        # 永続化が終わるまで待ってから完了メッセージを表示する
+        # （表示時点で端末への書き込みが済んでいることを保証する）
+        await storage.flush()
+
         #保存できたら完了メッセージを表示
         #メッセージは一定時間経過後に削除
         message.content.controls[0].visible = True

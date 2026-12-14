@@ -1,4 +1,5 @@
 from datetime import datetime
+from storage import storage
 import json
 import flet as ft
 import pandas as pd
@@ -167,7 +168,7 @@ class WriteCSVHandler:
             except:
                 data_key = f"{date}_NoName"
 
-            old_data = page.client_storage.get("timeline_data")
+            old_data = storage.get("timeline_data")
             if old_data is None:
                 # 初回（保存データなし）→ 空から開始してよい
                 save_data = {}
@@ -180,7 +181,7 @@ class WriteCSVHandler:
                         save_data = json.loads(old_data)
                         break
                     except:
-                        old_data = page.client_storage.get("timeline_data")
+                        old_data = storage.get("timeline_data")
                 if save_data is None:
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みのタイムラインデータが読み込めませんでした。もう一度保存し直してください", color="red")
@@ -192,12 +193,12 @@ class WriteCSVHandler:
             # コメントのデータが入っている？
             # save_client_storageの時はwill_acceptを変換する前の状態にて保存すれば読み込み時に再度変換する必要なく楽かも
             # setなのでストレージがなくてもエラーにならない
-            page.client_storage.set(
+            storage.set(
                 "timeline_data", json.dumps(save_data, ensure_ascii=False)
             )
             # locateデータ（全体選択）は別に保管しておく
             # 初期ベースの作成
-            pre_old_location_data=page.client_storage.get("location_data")
+            pre_old_location_data=storage.get("location_data")
             if pre_old_location_data is None:
                 # 初回（保存データなし）→ 新規作成してよい
                 dict_location_data = {
@@ -214,7 +215,7 @@ class WriteCSVHandler:
                         old_location_data = json.loads(pre_old_location_data)
                         break
                     except:
-                        pre_old_location_data=page.client_storage.get("location_data")
+                        pre_old_location_data=storage.get("location_data")
                 if old_location_data is None:
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みの病棟データが読み込めませんでした。もう一度保存し直してください", color="red")
@@ -235,7 +236,7 @@ class WriteCSVHandler:
                 for control in custumDrawerPm.content.controls
                 if control.value
             ]
-            page.client_storage.set(
+            storage.set(
                 "location_data", json.dumps(dict_location_data, ensure_ascii=False)
             )
 
@@ -247,7 +248,7 @@ class WriteCSVHandler:
             #radio_selected_dataをデータフレームに変換
             # 行列を入れ替える
             #元データを呼び出す　なければ初期データフレームを作成
-            preload=page.client_storage.get("radio_selected_data")
+            preload=storage.get("radio_selected_data")
             if preload is None:
                 # 初回（保存データなし）→ 空から開始してよい
                 load_radio_data = {}
@@ -259,7 +260,7 @@ class WriteCSVHandler:
                         load_radio_data = json.loads(preload)
                         break
                     except:
-                        preload=page.client_storage.get("radio_selected_data")
+                        preload=storage.get("radio_selected_data")
                 if load_radio_data is None:
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みの単一選択データが読み込めませんでした。もう一度保存し直してください", color="red")
@@ -271,7 +272,7 @@ class WriteCSVHandler:
             radio_selected_data = {data_key:radio_selected_data}
             #新規データを結合
             marge_radio_dict=load_radio_data|radio_selected_data
-            page.client_storage.set("radio_selected_data", json.dumps(marge_radio_dict, ensure_ascii=False))
+            storage.set("radio_selected_data", json.dumps(marge_radio_dict, ensure_ascii=False))
 
 
             # 辞書データをdfに変換

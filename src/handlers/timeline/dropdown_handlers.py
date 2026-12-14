@@ -1,4 +1,5 @@
 import json
+from storage import storage
 import flet as ft
 
 class DropdownHandlers:
@@ -60,7 +61,7 @@ class DropdownHandlers:
         # 保存時、未登録の名前なら端末の名前リストへ登録する（#323）
         if not name or name == "Add":
             return
-        raw = page.client_storage.get("phName")
+        raw = storage.get("phName")
         if raw is None:
             name_list = []
         elif isinstance(raw, str):
@@ -78,5 +79,5 @@ class DropdownHandlers:
         ):
             return
         name_list.append({"name": name})
-        page.client_storage.set("phName", name_list)
+        storage.set("phName", name_list)
         DropdownHandlers.update_dropdown(phName, name_list, page)

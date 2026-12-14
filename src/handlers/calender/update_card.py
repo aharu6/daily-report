@@ -1,4 +1,5 @@
 import datetime
+from storage import storage
 import flet as ft
 
 class UpdateCard:
@@ -41,7 +42,7 @@ class UpdateCard:
         # schedule_data=[] の場合はclientstorageからデータを取得する
         if not schedule_data:
             try:
-                schedule_data = page.client_storage.get("schedule_data")
+                schedule_data = storage.get("schedule_data")
                 if schedule_data is None:
                     schedule_data = []
             except Exception as e:

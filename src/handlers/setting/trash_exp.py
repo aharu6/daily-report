@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 import json
 from handlers.setting.restore_data import RestoreData
 
@@ -6,13 +7,13 @@ class Trashdata_ExpantionPanel:
     @staticmethod
     def create_expantion_panel(page):
         try:
-            data=page.client_storage.get("delete_drag")
+            data=storage.get("delete_drag")
             load=json.loads(data)
         except:
             load={}
         try:
-            location_data=json.loads(page.client_storage.get("delete_location"))
-            radio_data=json.loads(page.client_storage.get("delete_radio"))
+            location_data=json.loads(storage.get("delete_location"))
+            radio_data=json.loads(storage.get("delete_radio"))
         except:
             location_data={}
             radio_data={}

@@ -1,4 +1,5 @@
 import json
+from storage import storage
 import flet as ft
 import pandas as pd
 import datetime
@@ -8,7 +9,7 @@ class Handlers_setting:
     def delete_name(e, phNameList, page, panel):
         # e.control.dataに該当する名前をphNamelistから削除
         new_phNameList = [item for item in phNameList if item["name"] != e.control.data]
-        page.client_storage.set("phName", new_phNameList)
+        storage.set("phName", new_phNameList)
         Handlers_setting.update_ListTile(panel, new_phNameList, page)
 
     @staticmethod
@@ -63,7 +64,7 @@ class Handlers_setting:
                 json.loads(phNameList) if isinstance(phNameList, str) else phNameList
             )
             phName_List.append({"name": delspace2})
-            page.client_storage.set("phName", phName_List)
+            storage.set("phName", phName_List)
             name_field.value = ""
             Handlers_setting.update_ListTile(panel, phNameList=phName_List, page=page)
             dialog.open = False
@@ -73,7 +74,7 @@ class Handlers_setting:
     def update_datatable(panel,page):
         cells = []
         try:
-            load_data = page.client_storage.get("timeline_data")
+            load_data = storage.get("timeline_data")
         except:
             load_data={}
         try:
@@ -103,16 +104,16 @@ class Handlers_setting:
         日付_name:{"time":{"time":"","task":"","count":"",....etc}}
         """
         try:
-            load_data = page.client_storage.get("timeline_data")
+            load_data = storage.get("timeline_data")
             today = datetime.date.today()
             for key, value in json.loads(load_data).items():
                 maked_date = datetime.datetime.strptime(key.split("_")[0], "%Y-%m-%d").date()
                 date_later = maked_date - today
                 if date_later.days < -60:
                     print("削除",key)
-                    dat = json.loads(page.client_storage.get("timeline_data"))
+                    dat = json.loads(storage.get("timeline_data"))
                     del dat[key]
-                    page.client_storage.set("timeline_data", json.dumps(dat))
+                    storage.set("timeline_data", json.dumps(dat))
                     
         except Exception as e:
             print(f"Error loading data: {e}")
@@ -128,65 +129,65 @@ class Handlers_setting:
 
         #client_storageから該当データを削除する
         try:
-            dat = json.loads(page.client_storage.get("timeline_data"))
+            dat = json.loads(storage.get("timeline_data"))
         except:
             dat = {}
         
         try:
-            delete_drag_data = json.loads(page.client_storage.get("delete_drag"))
+            delete_drag_data = json.loads(storage.get("delete_drag"))
         except:
             delete_drag_data = {}
 
         dat[key]["delete"] = today.strftime("%Y-%m-%d")
         delete_drag_data.update({key:dat[key]})
-        page.client_storage.set("delete_drag",json.dumps(delete_drag_data))
+        storage.set("delete_drag",json.dumps(delete_drag_data))
         
         del dat[key]
         #削除した新しいデータをclient_storageに保存
-        page.client_storage.set("timeline_data",json.dumps(dat))
+        storage.set("timeline_data",json.dumps(dat))
         #Datatableから該当の行を削除する
         Handlers_setting.update_datatable(panel,page)
         
         
         #病棟全体選択データの削除
         try:
-            load_location_data=json.loads(page.client_storage.get("location_data"))
+            load_location_data=json.loads(storage.get("location_data"))
         except:
             load_location_data={}
 
         try:
-            delete_location_data=json.loads(page.client_storage.get("delete_location"))
+            delete_location_data=json.loads(storage.get("delete_location"))
         except:
             delete_location_data={}
 
         load_location_data[key]["delete"]=today.strftime("%Y-%m-%d")
         delete_location_data.update({key:load_location_data[key]})
-        page.client_storage.set("delete_location",json.dumps(delete_location_data))
+        storage.set("delete_location",json.dumps(delete_location_data))
         #削除した新しいデータをclient_storageに保存
         try:
             del load_location_data[key]
-            page.client_storage.set("location_data",json.dumps(load_location_data))
+            storage.set("location_data",json.dumps(load_location_data))
         except:
             pass
         
         #radiobuttonを用いた病棟単数選択データの削除
         try:
-            load_radio_data=json.loads(page.client_storage.get("radio_selected_data"))
+            load_radio_data=json.loads(storage.get("radio_selected_data"))
         except:
             load_radio_data={}
         
         try:
-            delete_radio_data=json.loads(page.client_storage.get("delete_radio"))
+            delete_radio_data=json.loads(storage.get("delete_radio"))
         except:
             delete_radio_data={}
         
         load_radio_data[key]["delete"]=today.strftime("%Y-%m-%d")
         delete_radio_data.update({key:load_radio_data[key]})
-        page.client_storage.set("delete_radio",json.dumps(delete_radio_data))
+        storage.set("delete_radio",json.dumps(delete_radio_data))
         #削除した新しいデータをclient_storageに保存
         try:        
             del load_radio_data[key]
-            page.client_storage.set("radio_selected_data",json.dumps(load_radio_data))
+            storage.set("radio_selected_data",json.dumps(load_radio_data))
         except:
             pass
 

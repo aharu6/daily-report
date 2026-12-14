@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from flet import View, Page
 import datetime
 import math
@@ -284,7 +285,7 @@ class CalenderPage:
         """起動時に保存されたフォルダがあれば自動読み込み"""
         try:
             # クライアントストレージから保存されたフォルダパスを取得
-            stored_folder_path = self.page.client_storage.get("folder_name")
+            stored_folder_path = storage.get("folder_name")
             
             if stored_folder_path:
                 import os
@@ -326,7 +327,7 @@ class CalenderPage:
     def _load_backup_data(self, original_folder_path):
         """バックアップデータから読み込み"""
         try:
-            stored_schedule_data = self.page.client_storage.get("schedule_data")
+            stored_schedule_data = storage.get("schedule_data")
             if stored_schedule_data:
                 print(f"Using backup data: {len(stored_schedule_data)} items")
                 self.schedule_data.clear()
@@ -338,7 +339,7 @@ class CalenderPage:
             else:
                 print("No backup data available")
                 # 無効なパスはクリア
-                self.page.client_storage.remove("folder_name")
+                storage.remove("folder_name")
                 return False
         except Exception as e:
             print(f"Error loading backup data: {e}")
@@ -390,7 +391,7 @@ class CalenderPage:
             traceback.print_exc()
             
             # エラーの場合は保存されたデータを使用
-            stored_schedule_data = self.page.client_storage.get("schedule_data")
+            stored_schedule_data = storage.get("schedule_data")
             if stored_schedule_data:
                 self.schedule_data.clear()
                 self.schedule_data.extend(stored_schedule_data)
@@ -415,7 +416,7 @@ class CalenderPage:
         """ページ遷移時にフォルダを再読み込み"""
         try:
             # クライアントストレージから保存されたフォルダパスを取得
-            stored_folder_path = self.page.client_storage.get("folder_name")
+            stored_folder_path = storage.get("folder_name")
             
             if stored_folder_path:
                 import os
@@ -435,7 +436,7 @@ class CalenderPage:
                 else:
                     print(f"Folder not found during navigation reload: {stored_folder_path}")
                     # フォルダが見つからない場合、無効なパスをクリア
-                    self.page.client_storage.remove("folder_name")
+                    storage.remove("folder_name")
             else:
                 print("No saved folder found during navigation")
                 
@@ -510,7 +511,7 @@ class CalenderPage:
         """現在のデータをクライアントストレージに保存"""
         try:
             # schedule_dataを保存
-            self.page.client_storage.set("schedule_data", self.schedule_data)
+            storage.set("schedule_data", self.schedule_data)
             print(f"Saved {len(self.schedule_data)} schedule items to client storage")
         except Exception as e:
             print(f"Error saving current data: {e}")

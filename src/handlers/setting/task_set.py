@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from handlers.timeline.handlers import Handlers
 from models.models import DataModel
 from handlers.timeline.make_popup import MakePopup
@@ -27,14 +28,14 @@ class Set_Default_task:
         ):
         #settingpageでセットしたclient_storageの内容に従って、デフォルトでの追加タスクを設定する
         #0 on /1 off
-        change_set = page.client_storage.get("default_task")
+        change_set = storage.get("default_task")
         
         model = DataModel()
         
         try:
             set_task1 = int(change_set["業務調整"])
         except:
-            page.client_storage.set("default_task",{"業務調整":0})
+            storage.set("default_task",{"業務調整":0})
             set_task1 = 0
             #業務調整のセットon/off
         

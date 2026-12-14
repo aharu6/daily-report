@@ -225,8 +225,10 @@ class TimelinePage:
             )
         )
         self.temp_save_button = ft.Button(
-            text = "一時保存",
-            on_click = lambda e: Temp_Save.on_save(
+            "一時保存",
+            # on_save は async（永続化完了を待つ）ため run_task で実行する
+            on_click = lambda e: self.page.run_task(
+                Temp_Save.on_save,
                 e=e,
                 times = self.model.times(),
                 amTime = self.model.amTime(),
