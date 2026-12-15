@@ -6,6 +6,7 @@ import pandas as pd
 
 from handlers.timeline.hide_message import HideMessageHandler
 from handlers.timeline.dropdown_handlers import DropdownHandlers
+from handlers.timeline.task_constants import SUMMARY_TASK, SUMMARY_DESTINATIONS
 
 class WriteCSVHandler:
     def __init__(self):
@@ -156,6 +157,32 @@ class WriteCSVHandler:
             for time, comment_data in comment_dict.items():
                 if time in data_dict:
                     data_dict[time]["comment"] = comment_data["comment"]
+
+            # 薬剤サマリー作成の宛先と件数の整合チェック
+            # 件数0なのに宛先が選ばれている、または件数があるのに宛先が
+            # 未選択の時間帯があれば、保存せずにエラー表示する
+            summary_errors = []
+            for time, record in data_dict.items():
+                if record["task"] != SUMMARY_TASK:
+                    continue
+                has_destination = record["comment"] in SUMMARY_DESTINATIONS
+                count = record["count"] or 0
+                if count == 0 and has_destination:
+                    summary_errors.append(
+                        f"{time}：件数が0なのに宛先が選択されています"
+                    )
+                elif count > 0 and not has_destination:
+                    summary_errors.append(
+                        f"{time}：件数がありますが宛先が選択されていません"
+                    )
+            if summary_errors:
+                save_error_message.content = ft.Text(
+                    "薬剤サマリー作成の入力を確認してください\n"
+                    + "\n".join(summary_errors),
+                    color="red",
+                )
+                page.update()
+                return
 
             # 前のデータに追加していく形式へ
             # 追加前のデータ
