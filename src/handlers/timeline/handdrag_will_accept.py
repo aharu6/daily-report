@@ -33,7 +33,7 @@ class Add_will_accept:
                                         #右と左それぞれからドラッグされた時バッティングするため
                                         #表示矢印も右矢印だけですむ
                                         content = ft.Icon(ft.Icons.DOUBLE_ARROW,color = "#2D6E7E"),
-                                        alignment = ft.alignment.top_center,
+                                        alignment = ft.Alignment.TOP_CENTER,
                                     ),
                                     data = {
                                         "time":e.control.data["time"],
@@ -52,6 +52,6 @@ class Add_will_accept:
                 pass
         #trueの時（初回ドラッグの時はドラッグ可能であることを示す色をつける）
         elif e.data == 'true':
-            e.control.content.border = ft.border.all("#B6EB7A")
+            e.control.content.border = ft.Border.all(1, "#B6EB7A")
             
         page.update()

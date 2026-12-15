@@ -16,7 +16,7 @@ class ChartPage:
         self.self_df=None
         self.file_picker_Button = ft.TextButton(
             "フォルダを選択",
-            on_click=lambda _: self.file_picker.get_directory_path()
+            on_click=lambda _: self.page.run_task(self._pick_folder)
         )
         self.select = ft.Row(
             controls=[
@@ -26,24 +26,20 @@ class ChartPage:
         #選択したファイル名の表示
         self.selected_file_name=ft.Column()
         #ファイル絞り込み用のハンドラ
+        # Flet 1.x の Tabs は TabBar + TabBarView を content に持つ形
+        self.file_filer_bar = ft.TabBar(tabs=[])
+        self.file_filer_view = ft.TabBarView(controls=[], expand=True)
         self.file_filer = ft.Tabs(
+            length=0,
             selected_index=0,
             animation_duration=500,
-            tabs=[],
+            content=ft.Column(
+                controls=[self.file_filer_bar, self.file_filer_view],
+                expand=True,
+            ),
         )
         
-        self.file_picker = ft.FilePicker(
-            on_result=lambda e: SelectDirectoryHandler.get_directory_result(
-                e=e,
-                page=self.page,
-                card=self.selected_file_name, 
-                parent_instance=self,
-                selected_files = self.selected_files,
-                file_filer_content=self.file_filer,
-                ),
-        )
         self.selected_files = ft.Text()
-        self.page.overlay.append(self.file_picker)
         
         #各タスク（task列）の合計時間を計算。
         self.subtitle = ft.Text("全体", size = 20)
@@ -52,7 +48,7 @@ class ChartPage:
 
         self.chart1card = ft.Card(
             content=ft.TextButton(
-                text="グラフを生成",
+                "グラフを生成",
                 on_click=lambda _: Handlers_Chart.ComponentChart_for_standard(
                     dataframe=self.dataframe,chart_field= self.chart1_field,page= page,
                     parent_instance_standard=self,
@@ -197,6 +193,24 @@ class ChartPage:
         
         
     
+    async def _pick_folder(self):
+        """フォルダ選択ダイアログを開き、結果を既存ハンドラへ渡す。
+
+        Flet 1.x の FilePicker はサービスで、結果は await で直接返る。
+        既存ハンドラは e.path を読むため、同じ形のオブジェクトで渡す。
+        """
+        from types import SimpleNamespace
+        picker = ft.FilePicker()
+        path = await picker.get_directory_path()
+        SelectDirectoryHandler.get_directory_result(
+            e=SimpleNamespace(path=path),
+            page=self.page,
+            card=self.selected_file_name,
+            parent_instance=self,
+            selected_files=self.selected_files,
+            file_filer_content=self.file_filer,
+        )
+
     def create(self):
         return View(
             "/chart",

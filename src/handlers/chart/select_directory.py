@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from handlers.chart.handlers_chart import Handlers_Chart
 import os
 import re
@@ -19,7 +20,7 @@ class SelectDirectoryHandler:
     def get_directory_result(e:ft.FilePickerResultEvent,page,card,parent_instance,selected_files,file_filer_content):
         Handlers_Chart.show_progress_bar(card,parent_instance.page)
         if e.path:
-            page.client_storage.set("selected_directory", e.path)
+            storage.set("selected_directory", e.path)
             page.update()
             print(f"Selected directory: {e.path}")
             select_directory_path=e.path
@@ -48,9 +49,9 @@ class SelectDirectoryHandler:
                 start_day_field.update()
             )
         )
-        start_day = ft.ElevatedButton(
+        start_day = ft.Button(
             "開始日",
-            on_click=lambda e: page.open(start_day_picker)
+            on_click=lambda e: page.show_dialog(start_day_picker)
         )
         # 終了日も同様に作成
         end_day_field = ft.TextField(label="終了日", read_only=True)
@@ -60,9 +61,9 @@ class SelectDirectoryHandler:
                 end_day_field.update()
             )
         )
-        end_day = ft.ElevatedButton(
+        end_day = ft.Button(
             "終了日",
-            on_click=lambda e: page.open(end_day_picker)
+            on_click=lambda e: page.show_dialog(end_day_picker)
         )
 
         
@@ -79,20 +80,20 @@ class SelectDirectoryHandler:
         try:
 
             file_filer_content.height=1000
-            file_filer_content.tabs=[
-                ft.Tab(
-                    text="絞り込みなし",
-                    content=ft.Column()
-                ),
-                ft.Tab(
-                    text="絞り込みあり",
-                    content=ft.Column()
-                )
+            # Flet 1.x の Tabs 構造（TabBar + TabBarView）に合わせて設定する
+            parent_instance.file_filer_bar.tabs=[
+                ft.Tab(label="絞り込みなし"),
+                ft.Tab(label="絞り込みあり"),
             ]
+            parent_instance.file_filer_view.controls=[
+                ft.Column(),
+                ft.Column(),
+            ]
+            file_filer_content.length=2
 
             df_ready_message = ft.Text("選択したファイルを集計する準備ができました。集計を開始することができます。", color=ft.Colors.GREEN,visible = False)
-            file_filer_content.tabs[0].content.controls = [
-                ft.ElevatedButton("集計準備開始"),
+            parent_instance.file_filer_view.controls[0].controls = [
+                ft.Button("集計準備開始"),
                 df_ready_message,
             ]
             am_locations=ft.ResponsiveRow(
@@ -114,14 +115,14 @@ class SelectDirectoryHandler:
                     ],
                 )
             #絞り込みなしのタブ
-            file_filer_content.tabs[0].content.controls[0].on_click=lambda e:SelectDirectoryHandler.concat_files_standard(
+            parent_instance.file_filer_view.controls[0].controls[0].on_click=lambda e:SelectDirectoryHandler.concat_files_standard(
                 csv_files=csv_files,
                 select_directory_path=select_directory_path,
                 parent_instance=parent_instance,
                 df_ready_message=df_ready_message
             )
             #絞り込みありのタブ
-            file_filer_content.tabs[1].content.controls = [
+            parent_instance.file_filer_view.controls[1].controls = [
                 ft.Text("ファイル絞り込み", size=20),
                 ft.Text("絞り込みたい項目を入力してください"),
                 #日付
@@ -141,7 +142,7 @@ class SelectDirectoryHandler:
                 pm_locations,
                 #絞り込むのsubmitボタン,
                 filtering_loading,
-                ft.ElevatedButton(
+                ft.Button(
                     "絞り込み",
                     on_click=lambda e:SelectDirectoryHandler.filter_files(
                         startDay=start_day_field,
@@ -320,14 +321,14 @@ class SelectDirectoryHandler:
         
         if not dfs:
             # Flet 0.28 では page.snack_bar プロパティが廃止されたため、
-            # SnackBar を生成して page.open() で表示する方式に変更した。
-            # page.open() は open=True の設定と画面更新まで行うので、
+            # SnackBar を生成して page.show_dialog() で表示する方式に変更した。
+            # page.show_dialog() は open=True の設定と画面更新まで行うので、
             # 旧方式の「page.snack_bar.open = True; page.update()」は不要。
             snack_bar = ft.SnackBar(
                 content = ft.Text("有効なCSVファイルが選択されていません。"),
                 bgcolor = ft.Colors.RED
             )
-            page.open(snack_bar)
+            page.show_dialog(snack_bar)
             return
 
         #選択したファイル名を取得して、結合処理を行う

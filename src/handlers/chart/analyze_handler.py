@@ -1,7 +1,7 @@
 import flet as ft
 from handlers.chart.handlers_chart import Handlers_Chart,TASK_COLOR_MAP
 import plotly.express as px
-from flet.plotly_chart import PlotlyChart
+from flet_charts import PlotlyChart
 import pandas as pd
 from handlers.chart.download_handler import Chart_Download_Handler
 from handlers.chart.download_dataframe import DataframeDownloadHandler
@@ -46,11 +46,11 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
-                on_click=lambda _:Chart_Download_Handler.open_directory(page=page,barchart=fig,chart_name="heatmap"),
+                on_click=lambda _: page.run_task(Chart_Download_Handler.open_directory,page=page,barchart=fig,chart_name="heatmap"),
 
             ),
             #データフレーム
@@ -101,11 +101,11 @@ class Handlers_analyze:
                     for row in task_count.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=task_count.rename(
                         columns = {
@@ -158,11 +158,11 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns={
@@ -216,11 +216,11 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
-                on_click=lambda _:Chart_Download_Handler.open_directory(
+                on_click=lambda _: page.run_task(Chart_Download_Handler.open_directory,
                     page=page,
                     barchart=fig,chart_name="task_location"),
             )
@@ -262,11 +262,11 @@ class Handlers_analyze:
         result_field.controls=[
             PlotlyChart(fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="グラフを保存",
-                on_click=lambda _:Chart_Download_Handler.open_directory(page=page,barchart=fig,chart_name="task_date"),
+                on_click=lambda _: page.run_task(Chart_Download_Handler.open_directory,page=page,barchart=fig,chart_name="task_date"),
             ),
             #データフレーム
             ft.DataTable(
@@ -286,11 +286,11 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns = {
@@ -337,11 +337,11 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns = {
@@ -398,11 +398,11 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns = {
@@ -514,11 +514,11 @@ class Handlers_analyze:
                     for row in df.itertuples(index=False, name="Row")
                 ]
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns = {
@@ -618,11 +618,11 @@ class Handlers_analyze:
                 
                         ]
                     ),
-            ft.ElevatedButton(
+            ft.Button(
                 "保存",
                 icon=ft.Icons.DOWNLOAD,
                 tooltip="データフレームを保存",
-                on_click=lambda _:DataframeDownloadHandler.open_directory_for_dataframe(
+                on_click=lambda _: page.run_task(DataframeDownloadHandler.open_directory_for_dataframe,
                     page=page,
                     dataframe=df.rename(
                         columns ={

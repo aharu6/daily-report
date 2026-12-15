@@ -9,5 +9,5 @@ class DeleteNameHandler:
             page (_type_): _description_
         """
         phNameList.remove(e.control.data)
-        page.client_storage.set("phName", phNameList)
+        storage.set("phName", phNameList)
         page.update()

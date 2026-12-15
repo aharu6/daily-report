@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 import json
 from handlers.setting.reload_set_data import ReloadSetDataButton
 from handlers.setting.trash_exp import Trashdata_ExpantionPanel
@@ -28,7 +29,7 @@ class Panel:
                 self.phNameList = json.loads(self.phNameList)
 
 
-        load_data = self.page.client_storage.get("timeline_data")
+        load_data = storage.get("timeline_data")
         try:
             key = list(json.loads(load_data).keys())
         except:

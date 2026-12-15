@@ -1,4 +1,5 @@
 import os
+from storage import storage
 import flet as ft
 import pandas as pd
 import chardet
@@ -194,8 +195,8 @@ class ReadFolder:
             
             
             # フォルダパスを保存
-            page.client_storage.set("folder_name", folder_path)
-            page.client_storage.set("schedule_data", schedule_data)
+            storage.set("folder_name", folder_path)
+            storage.set("schedule_data", schedule_data)
             
             # フォルダ名表示を更新（folder_nameがNoneでない場合のみ）
             if folder_name is not None:

@@ -12,6 +12,6 @@ class HandleChange:
         """
         selected_date = e.control.value  # 例えば2021-01-01のような形式
         # 年月日を取得して表示用のテキストに変換
-        Date.text = f"{selected_date.year}/{selected_date.month}/{selected_date.day}"
+        Date.content = f"{selected_date.year}/{selected_date.month}/{selected_date.day}"
         Date.data = selected_date
         page.update()

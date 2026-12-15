@@ -72,6 +72,72 @@ class TimelinePage:
         self.choice_button = None
         self.contents_list = None
 
+    async def _save_csv_with_picker(self, e):
+        """保存先フォルダを選んでから CSV を書き出す。
+
+        Flet 1.x の FilePicker はサービスで、結果は await で直接返る。
+        """
+        picker = ft.FilePicker()
+        directory_path = await picker.get_directory_path()
+        WriteCSVHandler.write_csv_file(
+            e=e,
+            times=self.model.times(),
+            amTime=self.model.amTime(),
+            select_day=self.Date,
+            columns=self.columns,
+            drag_data=self.drag_data,
+            count_dict=self.count_dict,
+            custumDrawerAm=self.custumDrawerAm,
+            custumDrawerPm=self.custumDrawerPm,
+            phName=self.phName,
+            page=self.page,
+            comment_dict=self.comment_dict,
+            directory_path=directory_path,
+            save_error_message=self.save_error_message,
+            require_location=self.require_location,
+            require_name=self.require_name,
+            save_message=self.save_message,
+            update_location_data=self.update_location_data,
+            radio_selected_data=self.radio_selected_data,
+        )
+
+    async def _load_csv_with_picker(self, e):
+        """CSV ファイルを選んで読み込む。
+
+        既存ハンドラは e.files[0].path を読むため、同じ形で渡す。
+        """
+        from types import SimpleNamespace
+        picker = ft.FilePicker()
+        files = await picker.pick_files(allow_multiple=False)
+        if not files:
+            return
+        Openfile.file_picker_result(
+            e=SimpleNamespace(files=files),
+            page=self.page,
+            calender=self.Date,
+            drawer=self.reloadDrawer,
+            columns=self.columns,
+            draggable_data_for_move=self.draggable_data_for_move,
+            comments=self.comments,
+            model_times=self.model.times(),
+            drag_data=self.drag_data,
+            comment=self.comment,
+            count_dict=self.count_dict,
+            phName=self.phName,
+            custumDrawerAm=self.custumDrawerAm,
+            custumDrawerPm=self.custumDrawerPm,
+            phNameList=self.phNameList,
+            comment_dict=self.comment_dict,
+            draggable_data=self.model.draggable_data(),
+            require_name=self.require_name,
+            require_location=self.require_location,
+            update_location_data=self.update_location_data,
+            radio_selected_data=self.radio_selected_data,
+            date=self.Date,
+            total_num_am=self.am_total_num,
+            total_num_pm=self.pm_total_num,
+        )
+
     def initialize_components(self):        
         if not self.date_component:
             self.date_component = DateComponent(
@@ -146,7 +212,7 @@ class TimelinePage:
         self.read_csvfile = ft.IconButton(
             icon=ft.Icons.FILE_OPEN,
             tooltip="csvファイルから読み込む",
-            on_click=lambda e: load_csvfile.pick_files(allow_multiple=False)
+            on_click=lambda e: self.page.run_task(self._load_csv_with_picker, e)
         )
 
         self.ineditButton = ft.Row(
@@ -224,9 +290,11 @@ class TimelinePage:
                 ]
             )
         )
-        self.temp_save_button = ft.ElevatedButton(
-            text = "一時保存",
-            on_click = lambda e: Temp_Save.on_save(
+        self.temp_save_button = ft.Button(
+            "一時保存",
+            # on_save は async（永続化完了を待つ）ため run_task で実行する
+            on_click = lambda e: self.page.run_task(
+                Temp_Save.on_save,
                 e=e,
                 times = self.model.times(),
                 amTime = self.model.amTime(),
@@ -265,38 +333,13 @@ class TimelinePage:
                 ft.Text("保存が完了しました", color="green", visible=False),
             ]
         ))
-        self.save_button = ft.ElevatedButton(
-            text="保存", on_click=lambda e: self.select_directory.get_directory_path()
+        self.save_button = ft.Button(
+            "保存", on_click=lambda e: self.page.run_task(self._save_csv_with_picker, e)
         )
-        
+
         #ラジオボタンで更新した病棟データの辞書
         self.update_location_data = {}
         self.save_error_message = ft.Container()
-        self.select_directory = ft.FilePicker(
-            on_result=lambda e: WriteCSVHandler.write_csv_file(
-                e=e,
-                times=self.model.times(),
-                amTime=self.model.amTime(),
-                select_day=self.Date,
-                columns=self.columns,
-                drag_data=self.drag_data,
-                count_dict=self.count_dict,
-                custumDrawerAm= self.custumDrawerAm,
-                custumDrawerPm=self.custumDrawerPm,
-                phName=self.phName,
-                page=self.page,
-                comment_dict=self.comment_dict,
-                select_directory=self.select_directory,
-                save_error_message=self.save_error_message,
-                require_location=self.require_location,
-                require_name=self.require_name,
-                save_message = self.save_message,
-                update_location_data=self.update_location_data,
-                radio_selected_data=self.radio_selected_data
-            )
-        )
-        
-        self.page.overlay.append(self.select_directory)
         
         if not self.selectColumns:
             self.selectColumns = []
@@ -320,7 +363,7 @@ class TimelinePage:
                                         bgcolor=ft.Colors.WHITE),
                                     height=110,
                                     bgcolor=Handlers.change_color(kind["task"]),
-                                    border_radius=ft.border_radius.only(top_left = 10,bottom_right = 10),
+                                    border_radius=ft.BorderRadius.only(top_left = 10,bottom_right = 10),
                                 ),
                                 data={"task": kind},
                             ),
@@ -536,13 +579,13 @@ class TimelinePage:
         
         #スクロールボタンを実装してみる
         #コンテンツの左移動するボタン
-        self.backscrollButton = ft.ElevatedButton(
+        self.backscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_BACK_IOS),
             width = 450,
             on_click = lambda _:self.TimeLine.scroll_to(delta = -100,duration = 200)
         )
         #コンテンツ右移動まで移動するボタン
-        self.forwardscrollButton = ft.ElevatedButton(
+        self.forwardscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_FORWARD_IOS),
             width = 450,
             on_click  = lambda _ :self.TimeLine.scroll_to(delta = 100,duration = 200) #self.TimeLine.scroll_to(delta = 40,duration = 200)
@@ -688,7 +731,7 @@ class TimelinePage:
                 on_change=lambda e: Handlers.change_choice_button(
                 e, self.selectColumns, self.page
                 ),
-                padding=ft.padding.symmetric(0, 10),
+                padding=ft.Padding.symmetric(vertical=0, horizontal=10),
                 controls=[
                 ft.Text("病棟担当者"),
                 ft.Text("1,2F"),
@@ -698,38 +741,9 @@ class TimelinePage:
                 ft.Text("DI担当者"),
                 ],
             ),
-            alignment=ft.alignment.center,
+            alignment=ft.Alignment.CENTER,
             )
 
-        load_csvfile =ft.FilePicker(
-            on_result= lambda e:Openfile.file_picker_result(
-                e=e,
-                page=self.page,
-                calender=self.Date,
-                drawer=self.reloadDrawer,
-                columns=self.columns, #open_saved_data内で使用
-                draggable_data_for_move=self.draggable_data_for_move,
-                comments=self.comments,
-                model_times=self.model.times(),
-                drag_data=self.drag_data,
-                comment=self.comment,
-                count_dict=self.count_dict,
-                phName=self.phName,
-                custumDrawerAm= self.custumDrawerAm,
-                custumDrawerPm=self.custumDrawerPm,
-                phNameList=self.phNameList,
-                comment_dict=self.comment_dict,
-                draggable_data=self.model.draggable_data(),
-                require_name=self.require_name,
-                require_location=self.require_location,
-                update_location_data=self.update_location_data,
-                radio_selected_data=self.radio_selected_data,
-                date=self.Date,
-                total_num_am=self.am_total_num,
-                total_num_pm=self.pm_total_num,
-            )
-        )
-        self.page.overlay.append(load_csvfile)
         
 
         if not self.contents_list:

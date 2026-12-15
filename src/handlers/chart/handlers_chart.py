@@ -1,7 +1,7 @@
 import pandas as pd
 import flet as ft
 import plotly.express as px
-from flet.plotly_chart import PlotlyChart
+from flet_charts import PlotlyChart
 from handlers.chart.download_handler import Chart_Download_Handler
 from handlers.chart.period_handler import PeriodHandler
 import datetime
@@ -126,8 +126,8 @@ class Handlers_Chart:
             ft.Row(
                 controls=[
                     ft.FilledButton(
-                        text=start_text,
-                        on_click=lambda e: page.open(
+                        start_text,
+                        on_click=lambda e: page.show_dialog(
                             ft.DatePicker(
                                 on_change=lambda dp_event: PeriodHandler.select_period(e, dp_event),
                             )
@@ -139,8 +139,8 @@ class Handlers_Chart:
                     ),
                     ft.Text("~", size=20),
                     ft.FilledButton(
-                        text=end_text,
-                        on_click=lambda e: page.open(
+                        end_text,
+                        on_click=lambda e: page.show_dialog(
                             ft.DatePicker(
                                 on_change=lambda dp_event: PeriodHandler.select_period(e, dp_event),
                             )
@@ -158,11 +158,11 @@ class Handlers_Chart:
     @staticmethod
     def _create_download_button(page, chart, chart_name):
         """ダウンロードボタンを作成するヘルパーメソッド"""
-        return ft.ElevatedButton(
+        return ft.Button(
             "保存",
             icon=ft.Icons.DOWNLOAD,
             tooltip=ft.Tooltip("グラフを保存"),
-            on_click=lambda _: Chart_Download_Handler.open_directory(
+            on_click=lambda _: page.run_task(Chart_Download_Handler.open_directory,
                 page=page, 
                 barchart=chart, 
                 chart_name=chart_name
@@ -411,8 +411,8 @@ class Handlers_Chart:
             # UIボタンのテキスト更新
             if start_date and end_date:
                 try:
-                    chart_field.controls[1].controls[0].text = start_date.strftime("%Y-%m-%d")
-                    chart_field.controls[1].controls[2].text = end_date.strftime("%Y-%m-%d")
+                    chart_field.controls[1].controls[0].content = start_date.strftime("%Y-%m-%d")
+                    chart_field.controls[1].controls[2].content = end_date.strftime("%Y-%m-%d")
                 except (IndexError, AttributeError):
                     pass  # UI更新エラーは無視
             
@@ -427,7 +427,7 @@ class Handlers_Chart:
 
             chart_field.controls = [
                 *period_ui,
-                ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False, isolated=True)),
+                ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False)),
                 ft.ResponsiveRow(controls=[expansion_button, download_button])
             ]
             chart_field.update()
@@ -464,7 +464,7 @@ class Handlers_Chart:
                     chart_field.controls = [
                         *period_ui,
                         ft.ListTile(),  # 期間表示プレースホルダー
-                        ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False, isolated=True)),
+                        ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False)),
                         ft.ResponsiveRow(controls=[expansion_button, download_button])
                     ]
                     page.update()
@@ -501,8 +501,8 @@ class Handlers_Chart:
             # UIボタンのテキスト更新
             if start_date and end_date:
                 try:
-                    chart2_info.controls[1].controls[0].text = start_date.strftime("%Y-%m-%d")
-                    chart2_info.controls[1].controls[2].text = end_date.strftime("%Y-%m-%d")
+                    chart2_info.controls[1].controls[0].content = start_date.strftime("%Y-%m-%d")
+                    chart2_info.controls[1].controls[2].content = end_date.strftime("%Y-%m-%d")
                 except (IndexError, AttributeError):
                     pass  # UI更新エラーは無視
 
@@ -641,8 +641,8 @@ class Handlers_Chart:
             # UIボタンのテキスト更新
             if start_date and end_date:
                 try:
-                    chart_field.controls[1].controls[0].text = start_date.strftime("%Y-%m-%d")
-                    chart_field.controls[1].controls[2].text = end_date.strftime("%Y-%m-%d")
+                    chart_field.controls[1].controls[0].content = start_date.strftime("%Y-%m-%d")
+                    chart_field.controls[1].controls[2].content = end_date.strftime("%Y-%m-%d")
                 except (IndexError, AttributeError):
                     pass  # UI更新エラーは無視
 
@@ -701,7 +701,7 @@ class Handlers_Chart:
             
             chart_field.controls = [
                 *period_ui,
-                ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False, isolated=True)),
+                ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False)),
                 ft.ResponsiveRow(controls=[expansion_button, download_button])
             ]
             page.update()
@@ -766,7 +766,7 @@ class Handlers_Chart:
                     
                     chart_field.controls = [
                         *period_ui,
-                        ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False, isolated=True)),
+                        ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False)),
                         ft.ResponsiveRow(controls=[expansion_button, download_button])
                     ]
                     page.update()

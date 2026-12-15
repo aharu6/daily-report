@@ -1,18 +1,15 @@
 import json
+from storage import storage
 
 
 class DataModel:
-    def create_client_storage(self, page):
-        if not hasattr(page, "client_storage"):
-            page.client_storage.set("phName", [])
-
     def __init__(self):
         self.phName = []
 
     def load_data(self, page):
-        # ストレージがなければ作成する
-        DataModel.create_client_storage(self, page)
-        phNameList = page.client_storage.get("phName")
+        # 保存データが無ければ storage.get は None を返すので、
+        # 下の判定で空リストとして扱う（旧 create_client_storage は不要）
+        phNameList = storage.get("phName")
         if phNameList == None:
             phNameList = []
         if isinstance(phNameList, str):

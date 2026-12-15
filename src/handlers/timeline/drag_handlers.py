@@ -100,7 +100,7 @@ class DragHandlers:
                         width=50,
                         height=130,
                         bgcolor=ColorHandlers.change_color(key),
-                        border_radius=ft.border_radius.only(top_left=5, bottom_left=5),
+                        border_radius=ft.BorderRadius.only(top_left=5, bottom_left=5),
                         shape=BoxShape.RECTANGLE,
                     ),
                     data={

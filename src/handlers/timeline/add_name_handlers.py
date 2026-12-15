@@ -1,4 +1,5 @@
 import json
+from storage import storage
 from .dropdown_handlers import DropdownHandlers
 class AddNameHandlers:
     @staticmethod
@@ -15,7 +16,7 @@ class AddNameHandlers:
 
         if delspace2:
             phName_List.append({"name": delspace2})
-            page.client_storage.set("phName", phName_List)
+            storage.set("phName", phName_List)
             name_field.value = ""
             DropdownHandlers.update_dropdown(phName, phName_List, page)
             dialog.open = False

@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from flet import View, Page
 import datetime
 import math
@@ -63,40 +64,40 @@ class CalenderPage:
             value=True,
         )
 
-        # タブを作成（expandを削除してスクロールを改善）
-        tabs = ft.Tabs(
-            selected_index=0,
-            tabs=[
-                ft.Tab(
-                    text=label, 
-                    content=TabContentCreator.create_tab_content(
-                        label=label, 
-                        page=self.page, 
-                        schedule_data=self.schedule_data,
-                        switch_value=None
-                    )
+        # タブを作成（Flet 1.x の Tabs は TabBar + TabBarView を content に持つ）
+        self.tab_bar = ft.TabBar(
+            tabs=[ft.Tab(label=label) for label in self.locate_labels],
+            indicator_color=ft.Colors.BLUE,
+        )
+        self.tab_view = ft.TabBarView(
+            controls=[
+                TabContentCreator.create_tab_content(
+                    label=label,
+                    page=self.page,
+                    schedule_data=self.schedule_data,
+                    switch_value=None
                 ) for label in self.locate_labels
             ],
+            expand=True,
+        )
+        tabs = ft.Tabs(
+            length=len(self.locate_labels),
+            selected_index=0,
             animation_duration=300,
-            indicator_color=ft.Colors.BLUE,
+            content=ft.Column(
+                controls=[self.tab_bar, self.tab_view],
+                expand=True,
+            ),
         )
         
         # tabsをインスタンス変数として保存
         self.tabs = tabs
 
-        # ファイルピッカー
-        file_picker = ft.FilePicker(
-            on_result=self._handle_folder_selection,
-        )
-        
-        # ページにファイルピッカーを追加
-        self.page.overlay.append(file_picker)
-        self.page.update()
-        
         # フォルダ読み込みボタン
-        read_folder_button = ft.ElevatedButton(
-            text="読み込むフォルダを選択",
-            on_click=lambda _: file_picker.get_directory_path(),
+        # Flet 1.x の FilePicker はサービスで、結果は await で直接返る
+        read_folder_button = ft.Button(
+            "読み込むフォルダを選択",
+            on_click=lambda _: self.page.run_task(self._pick_folder),
             icon=ft.Icons.FOLDER_OPEN,
         )
 
@@ -104,28 +105,30 @@ class CalenderPage:
         def handle_filter_change(e):
             if e.control.value == True:
                 # 病棟絞り込みモード
-                self.tabs.tabs = [
-                    ft.Tab(
-                        text=label, 
-                        content=TabContentCreator.create_tab_content(
-                            label=label, 
-                            page=self.page, 
-                            schedule_data=self.schedule_data,
-                            switch_value=None
-                        )
+                self.tab_bar.tabs = [
+                    ft.Tab(label=label) for label in self.locate_labels
+                ]
+                self.tab_view.controls = [
+                    TabContentCreator.create_tab_content(
+                        label=label,
+                        page=self.page,
+                        schedule_data=self.schedule_data,
+                        switch_value=None
                     ) for label in self.locate_labels
                 ]
+                self.tabs.length = len(self.locate_labels)
             elif e.control.value == False:
                 # 個人名絞り込みモード
-                self.tabs.tabs = [ft.Tab(
-                    text="個人名絞り込み",
-                    content=TabContentCreator.create_tab_content(
+                self.tab_bar.tabs = [ft.Tab(label="個人名絞り込み")]
+                self.tab_view.controls = [
+                    TabContentCreator.create_tab_content(
                         label="個人名絞り込み",
                         page=self.page,
                         schedule_data=self.schedule_data,
                         switch_value=e.control.value
                     )
-                )]
+                ]
+                self.tabs.length = 1
             # 安全にタブを更新
             try:
                 if hasattr(self.tabs, 'page') and self.tabs.page is not None:
@@ -257,6 +260,13 @@ class CalenderPage:
 
         return view
 
+    async def _pick_folder(self):
+        """フォルダ選択ダイアログを開き、結果を既存ハンドラへ渡す"""
+        from types import SimpleNamespace
+        picker = ft.FilePicker()
+        path = await picker.get_directory_path()
+        self._handle_folder_selection(SimpleNamespace(path=path))
+
     def _handle_folder_selection(self, e):
         """フォルダ選択時の処理"""
         if e.path:
@@ -284,7 +294,7 @@ class CalenderPage:
         """起動時に保存されたフォルダがあれば自動読み込み"""
         try:
             # クライアントストレージから保存されたフォルダパスを取得
-            stored_folder_path = self.page.client_storage.get("folder_name")
+            stored_folder_path = storage.get("folder_name")
             
             if stored_folder_path:
                 import os
@@ -326,7 +336,7 @@ class CalenderPage:
     def _load_backup_data(self, original_folder_path):
         """バックアップデータから読み込み"""
         try:
-            stored_schedule_data = self.page.client_storage.get("schedule_data")
+            stored_schedule_data = storage.get("schedule_data")
             if stored_schedule_data:
                 print(f"Using backup data: {len(stored_schedule_data)} items")
                 self.schedule_data.clear()
@@ -338,7 +348,7 @@ class CalenderPage:
             else:
                 print("No backup data available")
                 # 無効なパスはクリア
-                self.page.client_storage.remove("folder_name")
+                storage.remove("folder_name")
                 return False
         except Exception as e:
             print(f"Error loading backup data: {e}")
@@ -390,7 +400,7 @@ class CalenderPage:
             traceback.print_exc()
             
             # エラーの場合は保存されたデータを使用
-            stored_schedule_data = self.page.client_storage.get("schedule_data")
+            stored_schedule_data = storage.get("schedule_data")
             if stored_schedule_data:
                 self.schedule_data.clear()
                 self.schedule_data.extend(stored_schedule_data)
@@ -415,7 +425,7 @@ class CalenderPage:
         """ページ遷移時にフォルダを再読み込み"""
         try:
             # クライアントストレージから保存されたフォルダパスを取得
-            stored_folder_path = self.page.client_storage.get("folder_name")
+            stored_folder_path = storage.get("folder_name")
             
             if stored_folder_path:
                 import os
@@ -435,7 +445,7 @@ class CalenderPage:
                 else:
                     print(f"Folder not found during navigation reload: {stored_folder_path}")
                     # フォルダが見つからない場合、無効なパスをクリア
-                    self.page.client_storage.remove("folder_name")
+                    storage.remove("folder_name")
             else:
                 print("No saved folder found during navigation")
                 
@@ -451,9 +461,8 @@ class CalenderPage:
                 print(f"Updating UI with {len(self.schedule_data)} schedule items")
                 
                 # 全てのタブを更新する
-                for tab_index, tab in enumerate(self.tabs.tabs):
+                for tab_index, tab_content in enumerate(self.tab_view.controls):
                     try:
-                        tab_content = tab.content
                         tab_label = self.locate_labels[tab_index] if tab_index < len(self.locate_labels) else "個人名絞り込み"
                         
                         if hasattr(tab_content, 'controls') and len(tab_content.controls) > 2:
@@ -510,7 +519,7 @@ class CalenderPage:
         """現在のデータをクライアントストレージに保存"""
         try:
             # schedule_dataを保存
-            self.page.client_storage.set("schedule_data", self.schedule_data)
+            storage.set("schedule_data", self.schedule_data)
             print(f"Saved {len(self.schedule_data)} schedule items to client storage")
         except Exception as e:
             print(f"Error saving current data: {e}")

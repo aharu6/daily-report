@@ -5,8 +5,11 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "chardet>=7.4.3",
-    "flet==0.28.3",
+    # flet-cli 1.1.4 が chardet<6 を要求するため上限を合わせる。
+    # detect() の使い方は 5 系でも同じ。
+    "chardet<6",
+    "flet==1.1.4",
+    "flet-charts==1.1.4",
     "kaleido==0.2.1",
     "pandas>=3.0.2",
     "plotly>=6.7.0,<7.0.0",
@@ -14,10 +17,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    # Flet 0.28 では CLI が flet-cli パッケージに分離され、extra なしの
+    # Flet 0.28 以降 CLI が flet-cli パッケージに分離され、extra なしの
     # flet だけでは `flet pack` が動かない（pip の無い uv venv では
     # 自動インストールに失敗して exit 1 になる）。exe ビルド用に
     # cli / desktop extra を dev 依存として明示する。
-    "flet[cli,desktop]==0.28.3",
+    "flet[cli,desktop]==1.1.4",
     "pyinstaller>=6.19.0",
 ]

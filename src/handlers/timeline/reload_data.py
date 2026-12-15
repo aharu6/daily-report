@@ -1,4 +1,5 @@
 import flet as ft
+from storage import storage
 from flet import BoxShape
 from handlers.timeline.handdrag_will_accept import Add_will_accept
 from handlers.timeline.drag_leave import DragLeave
@@ -40,11 +41,11 @@ class ReloadDataHandler:
         total_num_pm,
         ):
         import json
-        page.open(drawer)
+        page.show_end_drawer()
         #保存しているデータを読み出す
         #write csv時の保存名：timeline_data
         try:
-            load_data = page.client_storage.get("timeline_data")
+            load_data = storage.get("timeline_data")
         except:
             load_data = {}
         try:
@@ -151,7 +152,7 @@ class ReloadDataHandler:
         #適応に最初のkey
         key_for_reload = list(load_data.keys())[0]
         update_date = load_data[key_for_reload]["date"]
-        calender.text = update_date
+        calender.content = update_date
         calender.data = update_date 
         
         #薬剤師名の再表示
@@ -162,7 +163,7 @@ class ReloadDataHandler:
         #name_dateにて紐づける中から取り出す
         load_data_key=f"{update_date}_{update_phName}"
         #病棟単数選択（radiobutton）での再表示,保存データの読み出し
-        radio_raw = page.client_storage.get("radio_selected_data")
+        radio_raw = storage.get("radio_selected_data")
         if radio_raw is None:
             # 保存データなし（初回）→ 空でよい
             load_radio_data={}
@@ -174,16 +175,16 @@ class ReloadDataHandler:
                     load_radio_data=json.loads(radio_raw)
                     break
                 except:
-                    radio_raw = page.client_storage.get("radio_selected_data")
+                    radio_raw = storage.get("radio_selected_data")
             if not isinstance(load_radio_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("保存済みの単一選択データが読み込めませんでした。開く操作を中止しました"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
         
-        location_raw = page.client_storage.get("location_data")
+        location_raw = storage.get("location_data")
         if location_raw is None:
             # 保存データなし（初回）→ 空でよい
             load_location_data = {}
@@ -195,13 +196,13 @@ class ReloadDataHandler:
                     load_location_data = json.loads(location_raw)
                     break
                 except:
-                    location_raw = page.client_storage.get("location_data")
+                    location_raw = storage.get("location_data")
             if not isinstance(load_location_data,dict):
                 # それでも読み込めない場合は開く操作を中止し、ユーザーに知らせる
                 # Flet 0.28 では page.snack_bar が廃止されたため、
-                # SnackBar を生成して page.open() で表示する（画面更新も page.open() が行う）
+                # SnackBar を生成して page.show_dialog() で表示する（画面更新も page.show_dialog() が行う）
                 snack_bar = ft.SnackBar(ft.Text("保存済みの病棟データが読み込めませんでした。開く操作を中止しました"))
-                page.open(snack_bar)
+                page.show_dialog(snack_bar)
                 return
         
         
@@ -224,7 +225,7 @@ class ReloadDataHandler:
                                 width = 50,
                                 height = 50,
                                 border_radius = 50,
-                                alignment=ft.alignment.top_center,
+                                alignment=ft.Alignment.TOP_CENTER,
                             ),
                         ],
                         
@@ -306,7 +307,7 @@ class ReloadDataHandler:
                                     width = 50,
                                     height = 130,
                                     bgcolor = Handlers.change_color(load_data[key]["task"]),
-                                    border_radius=ft.border_radius.only(top_left = 5,bottom_left=5),
+                                    border_radius=ft.BorderRadius.only(top_left = 5,bottom_left=5),
                                     shape=BoxShape.RECTANGLE,
                                 ),
                                 data = {

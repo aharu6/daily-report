@@ -14,7 +14,7 @@ class DialogHandlers:
             comment_field.value = comment_dict[comment_time]["comment"]
         else:
             comment_field.value = ""
-        page.open(dlg)
+        page.show_dialog(dlg)
 
     @staticmethod
     def add_comment_for_dict(e, dlg, comment_dict, comment_field, page):
