@@ -24,6 +24,14 @@ class Openfile:
                         radio_selected_data,date,total_num_am,total_num_pm,):
         try:
             csv_file = pd.read_csv(e.files[0].path, keep_default_na=False)
+            # 読み込み前に既存のタイムラインデータをクリアする
+            # （残したまま読み込むと、CSVに無い時間帯へ前のデータが残る）
+            drag_data.clear()
+            comment_dict.clear()
+            update_location_data.clear()
+            radio_selected_data.clear()
+            for count_entry in count_dict.values():
+                count_entry["count"] = 0
             #csvfileのクリーニング
             y = csv_file["task"]
             csv_file["task_counts"] = y.groupby((y != y.shift()).cumsum()).cumcount()#同じタスクが複数行にわたっているとき、最初の行以外を判別するための列
@@ -198,7 +206,8 @@ class Openfile:
                                 count_dict[csv_file.at[i,"time"]]["count"] = int(csv_file.at[i,"count"])
                         
                 #何も文字が入っていないカラムは初期状態へ
-                elif pd.isna(csv_file.at[i,"task"]):
+                # keep_default_na=False のため空欄は "" になる（NaNではない）
+                elif csv_file.at[i,"task"] == "" or pd.isna(csv_file.at[i,"task"]):
                     columns[i].content = ft.DragTarget(
                         group  = "timeline",
                         content = ft.Container(
