@@ -8,7 +8,10 @@ on:
 
 env:
   UV_PYTHON: "3.11"
-
+  
+permissions:
+  contents: write
+  
 jobs:
   build:
     runs-on: windows-latest
@@ -31,7 +34,7 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           $plotly = uv run python -c "import plotly, os; print(os.path.dirname(plotly.__file__))"
-          uv run flet pack main.py -i appicon\diary-left-svgrepo-com.ico --file-version 1.71.1.${{ github.run_number }} -n 業務見える化日誌 --add-data "$plotly;plotly" --add-data "$plotly\package_data;plotly/package_data" --pyinstaller-build-args=--copy-metadata=kaleido
+          uv run flet pack main.py -i appicon\diary-left-svgrepo-com.ico --file-version 1.71.2.${{ github.run_number }} -n 業務見える化日誌 --add-data "$plotly;plotly" --add-data "$plotly\package_data;plotly/package_data" --pyinstaller-build-args=--copy-metadata=kaleido
       - name: Write SHA-256 hash
         shell: pwsh
         run: |
@@ -45,3 +48,14 @@ jobs:
         with:
           name: daily-report-exe
           path: src/dist/*.exe
+      - name: Attach exe to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ github.ref_name }}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "$tag" --generate-notes
+          fi
+          gh release upload "$tag" src/dist/*.exe src/dist/SHA256.txt --clobber
