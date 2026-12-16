@@ -21,6 +21,7 @@ Flet 1.x では ``page.client_storage`` が廃止され、代わりに
 """
 
 import asyncio
+import json
 
 import flet as ft
 
@@ -53,9 +54,10 @@ class Storage:
         1件ずつ値を読む。
         """
         self._prefs = ft.SharedPreferences()
-        keys = await self._prefs.get_keys()
+        # get_keys は key_prefix が必須。全キーを読むので空文字を渡す
+        keys = await self._prefs.get_keys("")
         for key in keys:
-            self._cache[key] = await self._prefs.get(key)
+            self._cache[key] = self._decode(await self._prefs.get(key))
 
     def get(self, key):
         """キーに対応する値を返す。無ければ None。
@@ -67,7 +69,28 @@ class Storage:
     def set(self, key, value):
         """値をキャッシュに保存し、永続化をスケジュールする。"""
         self._cache[key] = value
-        self._schedule(self._prefs.set(key, value))
+        self._schedule(self._prefs.set(key, self._encode(value)))
+
+    # SharedPreferences が保存できるのは str / int / float / bool /
+    # list[str] だけ。旧 client_storage は dict や list[dict] も
+    # そのまま保存できたため、ここでは全値を JSON 文字列化して
+    # マーカー付きで保存し、読み込み時に元の型へ戻す。
+    _MARKER = "__json__:"
+
+    @classmethod
+    def _encode(cls, value):
+        return cls._MARKER + json.dumps(value, ensure_ascii=False)
+
+    @classmethod
+    def _decode(cls, value):
+        # マーカーの無い値は旧 client_storage 時代のデータなので
+        # そのまま返す（JSON 文字列や list[str] など）
+        if isinstance(value, str) and value.startswith(cls._MARKER):
+            try:
+                return json.loads(value[len(cls._MARKER):])
+            except json.JSONDecodeError:
+                return value
+        return value
 
     def remove(self, key):
         """キーをキャッシュから消し、永続化側の削除もスケジュールする。"""
