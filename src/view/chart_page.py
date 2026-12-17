@@ -213,8 +213,8 @@ class ChartPage:
 
     def create(self):
         return View(
-            "/chart",
-            [
+            route="/chart",
+            controls=[
                 self.select,
                 self.selected_file_name,
                 self.selected_files,
