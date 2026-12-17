@@ -159,7 +159,7 @@ class CalenderPage:
             ],
             expand=True,
             scroll=ft.ScrollMode.ALWAYS,
-            on_scroll_interval=4,
+            scroll_interval=4,
             spacing=10,  # 要素間のスペースを追加
         )
         

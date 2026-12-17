@@ -122,7 +122,7 @@ class Panel:
                                     options = [ft.dropdown.Option(t) for t in DataModel().times()],
                                     value = ReloadSetDataButton.select_time(self.page),
                                     width = 160,
-                                    on_change = lambda e:ReloadSetDataButton.reload_set_time_button(e,self.page),
+                                    on_select = lambda e:ReloadSetDataButton.reload_set_time_button(e,self.page),
                                 )
                             )
                         ]
