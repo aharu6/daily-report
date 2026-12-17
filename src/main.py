@@ -23,7 +23,7 @@ async def main(page: ft.Page):
         page.views.clear()
         page.views.append(
             View(
-                "/loading",
+                route="/loading",
                 controls=[
                     ft.Column(
                         [

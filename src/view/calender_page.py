@@ -219,7 +219,7 @@ class CalenderPage:
 
         # Viewを作成（ナビゲーションバーを固定し、メインコンテンツをスクロール可能にする）
         view = View(
-            "/calendar",
+            route="/calendar",
             controls=[
                 ft.Container(
                     content=main_content,

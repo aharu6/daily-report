@@ -77,8 +77,8 @@ class SettingPage:
 
         # Viewの作成
         return View(
-            "/settings",
-            [
+            route="/settings",
+            controls=[
                 self.title.create(),
                 self.horizon,
                 self.panel,

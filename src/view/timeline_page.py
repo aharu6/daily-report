@@ -748,8 +748,8 @@ class TimelinePage:
 
         if not self.contents_list:
             self.contents_list = View(
-                "/",  # TimelinePageのURL
-                [
+                route="/",  # TimelinePageのURL
+                controls=[
                     self.dialog,
                     ft.Row(
                         controls=[
