@@ -32,7 +32,7 @@ class NameDropdown:
         return ft.Dropdown(
             width=130,
             options=[],
-            on_change=self.on_change,
+            on_select=self.on_change,
             label="Name",
             label_style=ft.TextStyle(color="#2a4d7b"),
             border_color=ft.Colors.BLUE_GREY_100,
