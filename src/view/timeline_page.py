@@ -812,7 +812,7 @@ class TimelinePage:
                     ),
                 ],
                 scroll=ScrollMode.AUTO,
-                on_scroll_interval = 4,
+                scroll_interval = 4,
                 end_drawer=self.reloadDrawer,
             )
         # TimelinePageのviewを返す

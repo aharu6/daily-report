@@ -1,7 +1,7 @@
 import pandas as pd
 import flet as ft
 import plotly.express as px
-from flet_charts import PlotlyChart
+from flet_charts import PieChart, PieChartSection, PlotlyChart
 from handlers.chart.download_handler import Chart_Download_Handler
 from handlers.chart.period_handler import PeriodHandler
 import datetime
@@ -248,7 +248,7 @@ class Handlers_Chart:
 
             print(value/total_counts*100)
             chart_sections.append(
-                ft.PieChartSection(
+                PieChartSection(
                     value=float(value/total_counts) if total_counts > 0 else 0,
                     title=f"{task_name}\n{(value/total_counts*100):.1f}%" if total_counts > 0 else f"{task_name}\n0.0%",
                     color=color,
@@ -256,12 +256,12 @@ class Handlers_Chart:
                 )
             )
         
-        return ft.PieChart(
+        return PieChart(
             sections=chart_sections,
             width=400,
             height=400,
             sections_space=2,
-            on_chart_event=on_chart_event,
+            on_event=on_chart_event,
         )
         
     @staticmethod
