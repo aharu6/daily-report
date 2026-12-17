@@ -6,6 +6,25 @@ from handlers.setting.handlers_setting import Handlers_setting
 from storage import storage
 # main
 async def main(page: ft.Page):
+    try:
+        await _main(page)
+    except Exception:
+        # 起動時エラーは画面に出ないことがあるため、
+        # ホームフォルダのログファイルに残す
+        import traceback
+        from pathlib import Path
+
+        try:
+            with open(
+                Path.home() / "daily-report-error.log", "a", encoding="utf-8"
+            ) as f:
+                f.write(traceback.format_exc() + "\n")
+        except Exception:
+            pass
+        raise
+
+
+async def _main(page: ft.Page):
 
     # 端末保存データをキャッシュに読み込む（旧 client_storage の置き換え）。
     # これより前に storage.get を呼ぶと常に None になるため最初に行う。
@@ -117,7 +136,11 @@ async def main(page: ft.Page):
         ],
     )
     
-    page.go("/")
+    # 初期ルートが既に "/" の場合、page.go("/") では
+    # route_change が発火せず画面が空白になることがあるため、
+    # 最初の画面生成は直接呼ぶ。
+    page.route = "/"
+    route_change(None)
 
 
 ft.run(main)
