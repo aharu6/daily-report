@@ -3,7 +3,7 @@ class ChoiceChangeHandlers:
     def change_choice_button(e, selectColumns, page):
         # visible falseで重くなるようであればclearの使用を検討する
         # selectColumns[0].controls.clear()
-        match int(e.data):
+        match e.control.selected_index:  # Flet 1.x: selected_index
             case 0:  # 病棟担当
                 selectColumns[0].visible = True  # 初回・中間指導情報収集
                 selectColumns[1].visible = True  # 退院指導情報収集
