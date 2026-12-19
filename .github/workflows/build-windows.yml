@@ -55,6 +55,11 @@ jobs:
         with:
           name: daily-report-exe
           path: src/dist/*.exe
+      - name: Zip exe
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          Compress-Archive -Path src/dist/*.exe -DestinationPath src/dist/daily-report-exe.zip -Force
       - name: Attach exe to Release
         if: startsWith(github.ref, 'refs/tags/')
         shell: bash
