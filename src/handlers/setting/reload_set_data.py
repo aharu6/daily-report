@@ -11,7 +11,7 @@ class ReloadSetDataButton:
         if not isinstance(change_set, dict):
             change_set = {}
         #時間帯の設定があれば引き継ぐ
-        change_set["業務調整"] = e.data #0でon 1でoff
+        change_set["業務調整"] = e.control.selected_index  # Flet 1.x: 0でon 1でoff
         storage.set("default_task",change_set)
 
     @staticmethod
