@@ -60,8 +60,7 @@ class Handlers_setting:
     @staticmethod
     def close_dialog(e,dialog,page):
         """名前追加dialogを閉じる（キャンセルボタン用）。"""
-        dialog.open = False
-        page.update()
+        page.pop_dialog()  # Flet 1.x
 
     @staticmethod
     def add_name(e, phNameList, name_field, page, dialog, panel):
@@ -77,8 +76,7 @@ class Handlers_setting:
             storage.set("phName", phName_List)
             name_field.value = ""
             Handlers_setting.update_ListTile(panel, phNameList=phName_List, page=page)
-            dialog.open = False
-            page.update()
+            page.pop_dialog()  # Flet 1.x
             
     @staticmethod
     def update_datatable(panel,page):

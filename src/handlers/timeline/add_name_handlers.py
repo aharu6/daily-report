@@ -19,5 +19,4 @@ class AddNameHandlers:
             storage.set("phName", phName_List)
             name_field.value = ""
             DropdownHandlers.update_dropdown(phName, phName_List, page)
-            dialog.open = False
-            page.update()
+            page.pop_dialog()  # Flet 1.x
