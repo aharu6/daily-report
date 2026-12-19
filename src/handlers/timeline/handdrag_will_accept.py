@@ -10,7 +10,7 @@ class Add_will_accept:
         #data = winllacceptだけ渡してaccept関数にて更新
         #左にドラッグしないようにする
         left_key = columns[e.control.data["num"]-1].content.data["task"]
-        if e.data == 'false':
+        if not e.accept:  # Flet 1.x: accept は bool（旧: e.data == 'false'）
             #deleteiconがonになっているときは矢印も表示しない
             #編集できないようにする
             if e.control.group == "timeline":
@@ -51,7 +51,7 @@ class Add_will_accept:
             elif e.control.group == "delete_toggle":
                 pass
         #trueの時（初回ドラッグの時はドラッグ可能であることを示す色をつける）
-        elif e.data == 'true':
+        elif e.accept:
             e.control.content.border = ft.Border.all(1, "#B6EB7A")
             
         page.update()

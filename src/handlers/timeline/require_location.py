@@ -5,9 +5,9 @@ class RequireLocationMessage:
     
     @staticmethod
     def am_change_require_location(e,require_location,page,total_num):        
-        if e.data=="true":
+        if e.data in (True, "true"):  # Flet 1.x: bool
             total_num["count"]+=1
-        elif e.data=="false":
+        elif e.data in (False, "false"):
             total_num["count"]-=1
         import flet as ft
         if total_num["count"]>0:
@@ -31,9 +31,9 @@ class RequireLocationMessage:
 
     @staticmethod
     def pm_change_require_location(e,require_location,page,total_num):
-        if e.data=="true":
+        if e.data in (True, "true"):  # Flet 1.x: bool
             total_num["count"]+=1
-        elif e.data=="false":
+        elif e.data in (False, "false"):
             total_num["count"]-=1
 
         if total_num["count"]>0:
