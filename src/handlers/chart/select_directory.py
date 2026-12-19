@@ -45,7 +45,7 @@ class SelectDirectoryHandler:
         start_day_field = ft.TextField(label="開始日", read_only=True)
         start_day_picker = ft.DatePicker(
             on_change=lambda e: (
-                setattr(start_day_field, 'value', str(e.data)),
+                setattr(start_day_field, 'value', str(e.control.value.date()) if e.control.value else ''),
                 start_day_field.update()
             )
         )
@@ -57,7 +57,7 @@ class SelectDirectoryHandler:
         end_day_field = ft.TextField(label="終了日", read_only=True)
         end_day_picker = ft.DatePicker(
             on_change=lambda e: (
-                setattr(end_day_field, 'value', str(e.data)),
+                setattr(end_day_field, 'value', str(e.control.value.date()) if e.control.value else ''),
                 end_day_field.update()
             )
         )
