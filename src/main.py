@@ -24,16 +24,32 @@ async def main(page: ft.Page):
         raise
 
 
+def _startup_log(step: str):
+    """起動の進み具合をログファイルに残す（空白画面の切り分け用）。"""
+    from datetime import datetime
+    from pathlib import Path
+
+    try:
+        with open(
+            Path.home() / "daily-report-error.log", "a", encoding="utf-8"
+        ) as f:
+            f.write(f"[{datetime.now().isoformat()}] startup: {step}\n")
+    except Exception:
+        pass
+
+
 async def _main(page: ft.Page):
+    _startup_log("main start")
 
     # 端末保存データをキャッシュに読み込む（旧 client_storage の置き換え）。
     # これより前に storage.get を呼ぶと常に None になるため最初に行う。
     await storage.load()
+    _startup_log("storage loaded")
 
     page.title = "業務見える化日誌"
     page.window.width = 1400
     page.window.height = 1000
-    page.scroll = True
+    page.scroll = ft.ScrollMode.AUTO
 
     #起動時に60日以上経過した一時保存データの削除を行う
     Handlers_setting.delete_trash_data(page)
@@ -58,6 +74,7 @@ async def _main(page: ft.Page):
         page.update()
     
     show_progress_bar()  # プログレスバーを表示
+    _startup_log("loading view shown")
     
     page.theme = ft.Theme(
         scrollbar_theme=ft.ScrollbarTheme(
@@ -140,7 +157,9 @@ async def _main(page: ft.Page):
     # route_change が発火せず画面が空白になることがあるため、
     # 最初の画面生成は直接呼ぶ。
     page.route = "/"
+    _startup_log("route_change start")
     route_change(None)
+    _startup_log("route_change done")
 
 
 ft.run(main)
