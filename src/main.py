@@ -96,15 +96,15 @@ async def _main(page: ft.Page):
     def view_pop(e):
         page.views.pop()
         if page.views:
-            page.go(page.views[-1].route)
+            page.navigate(page.views[-1].route)
         else:
-            page.go("/")
+            page.navigate("/")
 
     page.on_route_change = route_change
     page.on_view_pop = view_pop
 
     
-    # 初期ルートが既に "/" の場合、page.go("/") では
+    # 初期ルートが既に "/" の場合、page.navigate("/") では
     # route_change が発火せず画面が空白になることがあるため、
     # 最初の画面生成は直接呼ぶ。
     page.route = "/"
