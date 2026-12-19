@@ -750,7 +750,6 @@ class TimelinePage:
             self.contents_list = View(
                 route="/",  # TimelinePageのURL
                 controls=[
-                    self.dialog,
                     ft.Row(
                         controls=[
                             self.colPhName,
@@ -779,41 +778,41 @@ class TimelinePage:
                     self.save_message,
                     self.save_button,
                     self.save_error_message,
-                    ft.CupertinoNavigationBar(
-                        selected_index=0,
-                        bgcolor=ft.Colors.BLUE_GREY_50,
-                        inactive_color=ft.Colors.GREY,
-                        active_color=ft.Colors.BLACK,
-                        on_change=lambda e: Handlers_Main().on_navigation_change(
-                            e, self.page
-                        ),
-                        destinations=[
-                            ft.NavigationBarDestination(
-                                icon=ft.Icons.TIMELINE,
-                                label="Timeline",
-                                selected_icon=ft.Icons.BORDER_COLOR,
-                            ),
-                            ft.NavigationBarDestination(
-                                icon=ft.Icons.AUTO_GRAPH,
-                                label="Chart",
-                                selected_icon=ft.Icons.AUTO_GRAPH,
-                            ),
-                            ft.NavigationBarDestination(
-                                icon=ft.Icons.CALENDAR_MONTH,
-                                label="Calendar",
-                                selected_icon=ft.Icons.CALENDAR_TODAY,
-                            ),
-                            ft.NavigationBarDestination(
-                                icon=ft.Icons.SETTINGS,
-                                label="Settings",
-                                selected_icon=ft.Icons.SETTINGS,
-                            ),
-                        ],
-                    ),
                 ],
                 scroll=ScrollMode.AUTO,
                 scroll_interval = 4,
                 end_drawer=self.reloadDrawer,
+                navigation_bar=ft.CupertinoNavigationBar(
+                    selected_index=0,
+                    bgcolor=ft.Colors.BLUE_GREY_50,
+                    inactive_color=ft.Colors.GREY,
+                    active_color=ft.Colors.BLACK,
+                    on_change=lambda e: Handlers_Main().on_navigation_change(
+                        e, self.page
+                    ),
+                    destinations=[
+                        ft.NavigationBarDestination(
+                            icon=ft.Icons.TIMELINE,
+                            label="Timeline",
+                            selected_icon=ft.Icons.BORDER_COLOR,
+                        ),
+                        ft.NavigationBarDestination(
+                            icon=ft.Icons.AUTO_GRAPH,
+                            label="Chart",
+                            selected_icon=ft.Icons.AUTO_GRAPH,
+                        ),
+                        ft.NavigationBarDestination(
+                            icon=ft.Icons.CALENDAR_MONTH,
+                            label="Calendar",
+                            selected_icon=ft.Icons.CALENDAR_TODAY,
+                        ),
+                        ft.NavigationBarDestination(
+                            icon=ft.Icons.SETTINGS,
+                            label="Settings",
+                            selected_icon=ft.Icons.SETTINGS,
+                        ),
+                    ],
+                ),
             )
         # TimelinePageのviewを返す
         return self.contents_list
