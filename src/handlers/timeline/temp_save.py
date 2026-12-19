@@ -7,7 +7,24 @@ from handlers.timeline.dropdown_handlers import DropdownHandlers
 from datetime import datetime
 class Temp_Save:
     @staticmethod
-    async def on_save(
+    async def on_save(*args, **kwargs):
+        """一時保存の入口。例外をログに残して画面にも出す。"""
+        try:
+            await Temp_Save._on_save_impl(*args, **kwargs)
+        except Exception:
+            import traceback
+            from datetime import datetime as _dt
+            from pathlib import Path as _Path
+            try:
+                with open(_Path.home() / "daily-report-error.log", "a", encoding="utf-8") as f:
+                    f.write(f"[{_dt.now().isoformat()}] 一時保存エラー\n")
+                    f.write(traceback.format_exc())
+            except Exception:
+                pass
+            raise
+
+    @staticmethod
+    async def _on_save_impl(
         e,
         times,
         amTime,
