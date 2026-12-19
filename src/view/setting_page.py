@@ -82,8 +82,7 @@ class SettingPage:
                 self.title.create(),
                 self.horizon,
                 self.panel,
-                self.dialog,
-                navigation_bar,
             ],
-            scroll=True,
+            navigation_bar=navigation_bar,
+            scroll=ft.ScrollMode.AUTO,
         )
