@@ -502,7 +502,7 @@ class CreateCounter:
                     on_click=lambda _: self.counterMinus(
                         e, self.count_field, self.cont_dict
                     ),
-                    style=ft.ButtonStyle(shape=ft.RoundedReactangleBorder(radius=5)),
+                    style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
                 ),
             ]
         )
