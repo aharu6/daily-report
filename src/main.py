@@ -74,6 +74,28 @@ async def _main(page: ft.Page):
     
     show_progress_bar()  # プログレスバーを表示
     _startup_log("loading view shown")
+
+    # スクロールバー装飾。thumb_color の None 指定が空白画面の原因だったため
+    # 色を明示して戻す。
+    page.theme = ft.Theme(
+        scrollbar_theme=ft.ScrollbarTheme(
+            track_color={
+                ft.ControlState.HOVERED: ft.Colors.BLUE_GREY_50,
+                ft.ControlState.DEFAULT: ft.Colors.TRANSPARENT,
+            },
+            track_visibility=True,
+            track_border_color=ft.Colors.BLUE_GREY_50,
+            thumb_visibility=True,
+            thumb_color={
+                ft.ControlState.HOVERED: ft.Colors.GREY_400,
+                ft.ControlState.DEFAULT: ft.Colors.GREY_300,
+            },
+            thickness=15,
+            radius=15,
+            main_axis_margin=5,
+            cross_axis_margin=10,
+        )
+    )
     
 
     
