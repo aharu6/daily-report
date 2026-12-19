@@ -1,8 +1,7 @@
 class DialogHandlers:
     @staticmethod
     def close_dialog(e, dialog, page):
-        dialog.open = False
-        page.update()
+        page.pop_dialog()  # Flet 1.x
 
     @staticmethod
     def create_dialog_for_comment(e, comments, dlg, comment_dict, comment_field, page):
@@ -26,13 +25,11 @@ class DialogHandlers:
         else:
             comment_dict[comment_time] = {"comment": comment_field.value}
 
-        dlg.open = False
-        page.update()
+        page.pop_dialog()  # Flet 1.x
 
     @staticmethod
     def dlg_close(e, dlg, page):
-        dlg.open = False
-        page.update()
+        page.pop_dialog()  # Flet 1.x
     
     @staticmethod
     def dlg_open(e, dlg):
