@@ -70,4 +70,4 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --title "$tag" --generate-notes
           fi
-          gh release upload "$tag" src/dist/*.exe src/dist/SHA256.txt --clobber
+          gh release upload "$tag" src/dist/daily-report-exe.zip src/dist/SHA256.txt --clobber
