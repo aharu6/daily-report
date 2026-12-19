@@ -29,7 +29,8 @@ class DragMoveHandler:
             comment (_type_): _description_
             count_dict (_type_): _description_
         """
-        src_id_str = e.src_id.replace("_", "")
+        # Flet 1.x では src_id が整数で渡される（旧: "_123" 形式の文字列）
+        src_id_str = str(e.src_id).replace("_", "")
         try:
             src_id_int = int(src_id_str)
             # 次カラム
@@ -44,8 +45,8 @@ class DragMoveHandler:
             except:
                 key = src.data["task"]
 
-        elif e.src_id in draggable_data and "task":
-            key = draggable_data[e.src_id]["task"]
+        elif src_id_str in draggable_data and "task":
+            key = draggable_data[src_id_str]["task"]
 
         elif page.get_control(e.target):
             src = page.get_control(e.target)
@@ -132,7 +133,7 @@ class DragMoveHandler:
 
         # moveにて新規src_idが追加された場合、その情報をdrag_dataに追加
         # elseに向けて辞書データを更新しておく
-        draggable_data[e.src_id] = {"task": key}
+        draggable_data[src_id_str] = {"task": key}
         draggable_data[next_id] = {"task": key}
 
         # 左ではなくて、現在のカラム番号と左のカラム番号を比較する
