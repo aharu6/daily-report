@@ -14,8 +14,8 @@ class DropdownHandlers:
             page (_type_): _description_
         """
         if phName.value == "Add":
-            dialog.open = True
-            page.update()
+            # Flet 1.x では dialog は controls に入れず show_dialog で表示する
+            page.show_dialog(dialog)
         else:
             require_error_message.content = None
             page.update()

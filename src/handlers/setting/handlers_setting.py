@@ -50,7 +50,17 @@ class Handlers_setting:
     
     @staticmethod
     def open_dialog(e,dialog,page):
-        dialog.open = True
+        """名前追加dialogを表示する。
+
+        Flet 1.x では dialog は View の controls に入れず、
+        page.show_dialog() で表示する。
+        """
+        page.show_dialog(dialog)
+
+    @staticmethod
+    def close_dialog(e,dialog,page):
+        """名前追加dialogを閉じる（キャンセルボタン用）。"""
+        dialog.open = False
         page.update()
 
     @staticmethod

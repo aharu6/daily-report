@@ -225,8 +225,8 @@ class CalenderPage:
                     content=main_content,
                     expand=True,
                 ),
-                navigation_bar,
             ],
+            navigation_bar=navigation_bar,
             scroll=ft.ScrollMode.HIDDEN,  # Viewレベルではスクロールを無効化
         )
         

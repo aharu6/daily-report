@@ -259,37 +259,37 @@ class ChartPage:
                 self.chart10card,
                 self.chart10_field,
                 # chartPage,
-                ft.CupertinoNavigationBar(
-                    selected_index=1,
-                    bgcolor=ft.Colors.BLUE_GREY_50,
-                    inactive_color=ft.Colors.GREY,
-                    active_color=ft.Colors.BLACK,
-                    on_change=lambda e: Handlers_Main().on_navigation_change(
-                        e, self.page
-                    ),
-                    destinations=[
-                        ft.NavigationBarDestination(
-                            icon=ft.Icons.TIMELINE,
-                            label="Timeline",
-                            selected_icon=ft.Icons.BORDER_COLOR,
-                        ),
-                        ft.NavigationBarDestination(
-                            icon=ft.Icons.AUTO_GRAPH,
-                            label="Chart",
-                            selected_icon=ft.Icons.AUTO_GRAPH,
-                        ),
-                        ft.NavigationBarDestination(
-                            icon=ft.Icons.CALENDAR_MONTH,
-                            label="Calendar",
-                            selected_icon=ft.Icons.CALENDAR_TODAY,
-                        ),
-                        ft.NavigationBarDestination(
-                            icon=ft.Icons.SETTINGS,
-                            label="Settings",
-                            selected_icon=ft.Icons.SETTINGS,
-                        ),
-                    ],
-                ),
             ],
-            scroll=True,
+            scroll=ft.ScrollMode.AUTO,
+            navigation_bar=ft.CupertinoNavigationBar(
+                selected_index=1,
+                bgcolor=ft.Colors.BLUE_GREY_50,
+                inactive_color=ft.Colors.GREY,
+                active_color=ft.Colors.BLACK,
+                on_change=lambda e: Handlers_Main().on_navigation_change(
+                    e, self.page
+                ),
+                destinations=[
+                    ft.NavigationBarDestination(
+                        icon=ft.Icons.TIMELINE,
+                        label="Timeline",
+                        selected_icon=ft.Icons.BORDER_COLOR,
+                    ),
+                    ft.NavigationBarDestination(
+                        icon=ft.Icons.AUTO_GRAPH,
+                        label="Chart",
+                        selected_icon=ft.Icons.AUTO_GRAPH,
+                    ),
+                    ft.NavigationBarDestination(
+                        icon=ft.Icons.CALENDAR_MONTH,
+                        label="Calendar",
+                        selected_icon=ft.Icons.CALENDAR_TODAY,
+                    ),
+                    ft.NavigationBarDestination(
+                        icon=ft.Icons.SETTINGS,
+                        label="Settings",
+                        selected_icon=ft.Icons.SETTINGS,
+                    ),
+                ],
+            ),
         )
