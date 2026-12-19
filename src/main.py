@@ -40,6 +40,11 @@ def _startup_log(step: str):
 
 async def _main(page: ft.Page):
     _startup_log("main start")
+    # 描画切り分け用: 最小表示がでるか確認する
+    page.add(ft.Text("起動テスト表示", size=30))
+    page.update()
+    _startup_log("minimal text added")
+    return  # 切り分け用にここで止める
 
     # 端末保存データをキャッシュに読み込む（旧 client_storage の置き換え）。
     # これより前に storage.get を呼ぶと常に None になるため最初に行う。
