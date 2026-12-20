@@ -41,8 +41,17 @@ class ReloadDataHandler:
         total_num_pm,
         ):
         import json
-        page.end_drawer = drawer
-        page.show_end_drawer()
+        try:
+            page.end_drawer = drawer
+            page.update()
+            page.show_end_drawer()
+        except Exception:
+            import traceback
+            from pathlib import Path
+            with open(Path.home() / "daily-report-error.log", "a", encoding="utf-8") as f:
+                f.write("ドロワー表示エラー\n")
+                f.write(traceback.format_exc())
+            raise
         #保存しているデータを読み出す
         #write csv時の保存名：timeline_data
         try:
