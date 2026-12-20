@@ -137,3 +137,14 @@ class Storage:
 
 # アプリ全体で共有する唯一のインスタンス。
 storage = Storage()
+
+
+def parse_json_value(value):
+    """保存値を JSON としてほどく。二重に文字列化されていても dict/list に戻す。"""
+    result = value
+    while isinstance(result, str):
+        try:
+            result = json.loads(result)
+        except Exception:
+            break
+    return result
