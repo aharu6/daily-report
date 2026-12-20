@@ -26,7 +26,9 @@ class Panel:
         # phNameLIst が文字列の場合、リストに変換
         #phNameListがない時は名前が登録されていないパネルを返す
         if isinstance(self.phNameList, str):
-                self.phNameList = json.loads(self.phNameList)
+                self.phNameList = parse_json_value(self.phNameList)
+        if not isinstance(self.phNameList, list):
+                self.phNameList = []
 
 
         load_data = storage.get("timeline_data")

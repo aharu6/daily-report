@@ -1,5 +1,5 @@
 import json
-from storage import storage
+from storage import storage, parse_json_value
 import flet as ft
 
 class DropdownHandlers:
@@ -30,7 +30,7 @@ class DropdownHandlers:
             page (_type_): _description_
         """
         if isinstance(phNameList, str):
-            phNameList = json.loads(phNameList)
+            phNameList = parse_json_value(phNameList)
         options = []
         try:
             options = [
@@ -65,10 +65,7 @@ class DropdownHandlers:
         if raw is None:
             name_list = []
         elif isinstance(raw, str):
-            try:
-                name_list = json.loads(raw)
-            except (json.JSONDecodeError, TypeError):
-                name_list = []
+            name_list = parse_json_value(raw)
         else:
             name_list = raw
         if not isinstance(name_list, list):

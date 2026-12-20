@@ -72,6 +72,8 @@ class Handlers_setting:
             phName_List = (
                 parse_json_value(phNameList) if isinstance(phNameList, str) else phNameList
             )
+            if not isinstance(phName_List, list):
+                phName_List = []
             phName_List.append({"name": delspace2})
             storage.set("phName", phName_List)
             name_field.value = ""

@@ -1,5 +1,5 @@
 import json
-from storage import storage
+from storage import storage, parse_json_value
 
 
 class DataModel:
@@ -13,11 +13,9 @@ class DataModel:
         if phNameList == None:
             phNameList = []
         if isinstance(phNameList, str):
-            # 旧形式（JSON文字列で保存されたデータ）を list に戻す
-            try:
-                phNameList = json.loads(phNameList)
-            except (json.JSONDecodeError, TypeError):
-                phNameList = []
+            # 旧形式（JSON文字列で保存されたデータ）を list に戻す。
+            # 二重に文字列化されていてもほどけるよう parse_json_value を使う。
+            phNameList = parse_json_value(phNameList)
         if not isinstance(phNameList, list):
             phNameList = []
         self.phName = phNameList
