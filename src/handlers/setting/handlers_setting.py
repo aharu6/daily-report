@@ -1,5 +1,5 @@
 import json
-from storage import storage
+from storage import storage, parse_json_value
 import flet as ft
 import pandas as pd
 import datetime
@@ -16,7 +16,7 @@ class Handlers_setting:
     def update_ListTile(panel, phNameList, page):
         controls = []
         if isinstance(phNameList, str):
-            phNameList = json.loads(phNameList)
+            phNameList = parse_json_value(phNameList)
         
         try:
             controls = [
@@ -70,7 +70,7 @@ class Handlers_setting:
         delspace2 = delspace1.replace(" ","")
         if delspace2:
             phName_List = (
-                json.loads(phNameList) if isinstance(phNameList, str) else phNameList
+                parse_json_value(phNameList) if isinstance(phNameList, str) else phNameList
             )
             phName_List.append({"name": delspace2})
             storage.set("phName", phName_List)
@@ -86,7 +86,7 @@ class Handlers_setting:
         except:
             load_data={}
         try:
-            dat = json.loads(load_data) 
+            dat = parse_json_value(load_data) 
         except:
             dat = {}
         
@@ -114,12 +114,12 @@ class Handlers_setting:
         try:
             load_data = storage.get("timeline_data")
             today = datetime.date.today()
-            for key, value in json.loads(load_data).items():
+            for key, value in parse_json_value(load_data).items():
                 maked_date = datetime.datetime.strptime(key.split("_")[0], "%Y-%m-%d").date()
                 date_later = maked_date - today
                 if date_later.days < -60:
                     print("削除",key)
-                    dat = json.loads(storage.get("timeline_data"))
+                    dat = parse_json_value(storage.get("timeline_data"))
                     del dat[key]
                     storage.set("timeline_data", json.dumps(dat))
                     
@@ -137,12 +137,12 @@ class Handlers_setting:
 
         #client_storageから該当データを削除する
         try:
-            dat = json.loads(storage.get("timeline_data"))
+            dat = parse_json_value(storage.get("timeline_data"))
         except:
             dat = {}
         
         try:
-            delete_drag_data = json.loads(storage.get("delete_drag"))
+            delete_drag_data = parse_json_value(storage.get("delete_drag"))
         except:
             delete_drag_data = {}
 
@@ -159,12 +159,12 @@ class Handlers_setting:
         
         #病棟全体選択データの削除
         try:
-            load_location_data=json.loads(storage.get("location_data"))
+            load_location_data=parse_json_value(storage.get("location_data"))
         except:
             load_location_data={}
 
         try:
-            delete_location_data=json.loads(storage.get("delete_location"))
+            delete_location_data=parse_json_value(storage.get("delete_location"))
         except:
             delete_location_data={}
 
@@ -180,12 +180,12 @@ class Handlers_setting:
         
         #radiobuttonを用いた病棟単数選択データの削除
         try:
-            load_radio_data=json.loads(storage.get("radio_selected_data"))
+            load_radio_data=parse_json_value(storage.get("radio_selected_data"))
         except:
             load_radio_data={}
         
         try:
-            delete_radio_data=json.loads(storage.get("delete_radio"))
+            delete_radio_data=parse_json_value(storage.get("delete_radio"))
         except:
             delete_radio_data={}
         

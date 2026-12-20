@@ -1,5 +1,5 @@
 import flet as ft
-from storage import storage
+from storage import storage, parse_json_value
 from flet import BoxShape
 from handlers.timeline.handdrag_will_accept import Add_will_accept
 from handlers.timeline.drag_leave import DragLeave
@@ -49,7 +49,7 @@ class ReloadDataHandler:
         except:
             load_data = {}
         try:
-            dat = json.loads(load_data)
+            dat = parse_json_value(load_data)
         except:
             dat = {}
         #save_data = {"date_phName":dict_data}
@@ -172,7 +172,7 @@ class ReloadDataHandler:
             load_radio_data=None
             for _ in range(3):
                 try:
-                    load_radio_data=json.loads(radio_raw)
+                    load_radio_data=parse_json_value(radio_raw)
                     break
                 except:
                     radio_raw = storage.get("radio_selected_data")
@@ -193,7 +193,7 @@ class ReloadDataHandler:
             load_location_data = None
             for _ in range(3):
                 try:
-                    load_location_data = json.loads(location_raw)
+                    load_location_data = parse_json_value(location_raw)
                     break
                 except:
                     location_raw = storage.get("location_data")

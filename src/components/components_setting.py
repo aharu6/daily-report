@@ -1,5 +1,5 @@
 import flet as ft
-from storage import storage
+from storage import storage, parse_json_value
 import json
 from handlers.setting.reload_set_data import ReloadSetDataButton
 from handlers.setting.trash_exp import Trashdata_ExpantionPanel
@@ -31,7 +31,7 @@ class Panel:
 
         load_data = storage.get("timeline_data")
         try:
-            key = list(json.loads(load_data).keys())
+            key = list(parse_json_value(load_data).keys())
         except:
             key = []
         

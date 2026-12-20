@@ -1,7 +1,7 @@
 #端末に保存するだけのボタンを作成する
 #保存したらメッセージを表示する
 import json
-from storage import storage
+from storage import storage, parse_json_value
 from handlers.timeline.hide_message import HideMessageHandler
 from handlers.timeline.dropdown_handlers import DropdownHandlers
 from datetime import datetime
@@ -150,7 +150,7 @@ class Temp_Save:
             save_data = None
             for _ in range(3):
                 try:
-                    save_data = json.loads(old_data)
+                    save_data = parse_json_value(old_data)
                     break
                 except:
                     old_data = storage.get("timeline_data")
@@ -196,7 +196,7 @@ class Temp_Save:
             old_location_data = None
             for _ in range(3):
                 try:
-                    old_location_data = json.loads(pre_old_location_data)
+                    old_location_data = parse_json_value(pre_old_location_data)
                     break
                 except:
                     pre_old_location_data = storage.get("location_data")
@@ -233,7 +233,7 @@ class Temp_Save:
             load_radio_data = None
             for _ in range(3):
                 try:
-                    load_radio_data = json.loads(preload)
+                    load_radio_data = parse_json_value(preload)
                     break
                 except:
                     preload = storage.get("radio_selected_data")

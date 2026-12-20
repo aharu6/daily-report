@@ -1,5 +1,5 @@
 import flet as ft
-from storage import storage
+from storage import storage, parse_json_value
 import json
 from handlers.setting.restore_data import RestoreData
 
@@ -8,12 +8,12 @@ class Trashdata_ExpantionPanel:
     def create_expantion_panel(page):
         try:
             data=storage.get("delete_drag")
-            load=json.loads(data)
+            load=parse_json_value(data)
         except:
             load={}
         try:
-            location_data=json.loads(storage.get("delete_location"))
-            radio_data=json.loads(storage.get("delete_radio"))
+            location_data=parse_json_value(storage.get("delete_location"))
+            radio_data=parse_json_value(storage.get("delete_radio"))
         except:
             location_data={}
             radio_data={}
