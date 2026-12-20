@@ -209,7 +209,7 @@ class WriteCSVHandler:
                         break
                     except:
                         old_data = storage.get("timeline_data")
-                if save_data is None:
+                if not isinstance(save_data, dict):
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みのタイムラインデータが読み込めませんでした。もう一度保存し直してください", color="red")
                     page.update()
@@ -243,7 +243,7 @@ class WriteCSVHandler:
                         break
                     except:
                         pre_old_location_data=storage.get("location_data")
-                if old_location_data is None:
+                if not isinstance(old_location_data, dict):
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みの病棟データが読み込めませんでした。もう一度保存し直してください", color="red")
                     page.update()
@@ -288,7 +288,7 @@ class WriteCSVHandler:
                         break
                     except:
                         preload=storage.get("radio_selected_data")
-                if load_radio_data is None:
+                if not isinstance(load_radio_data, dict):
                     # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                     save_error_message.content = ft.Text("保存済みの単一選択データが読み込めませんでした。もう一度保存し直してください", color="red")
                     page.update()

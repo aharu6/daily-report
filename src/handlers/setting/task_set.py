@@ -1,5 +1,5 @@
 import flet as ft
-from storage import storage
+from storage import storage, parse_json_value
 from handlers.timeline.handlers import Handlers
 from models.models import DataModel
 from handlers.timeline.make_popup import MakePopup
@@ -28,7 +28,7 @@ class Set_Default_task:
         ):
         #settingpageでセットしたclient_storageの内容に従って、デフォルトでの追加タスクを設定する
         #0 on /1 off
-        change_set = storage.get("default_task")
+        change_set = parse_json_value(storage.get("default_task"))
         
         model = DataModel()
         

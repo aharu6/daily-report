@@ -1,5 +1,5 @@
 import json
-from storage import storage
+from storage import storage, parse_json_value
 from .dropdown_handlers import DropdownHandlers
 class AddNameHandlers:
     @staticmethod
@@ -7,11 +7,10 @@ class AddNameHandlers:
         new_name = name_field.value.strip()
         delspace1=new_name.replace("　","")
         delspace2=delspace1.replace(" ","")
-        try:
-            phName_List = (
-                json.loads(phNameList) if isinstance(phNameList, str) else phNameList
-                )
-        except:
+        phName_List = (
+            parse_json_value(phNameList) if isinstance(phNameList, str) else phNameList
+            )
+        if not isinstance(phName_List, list):
             phName_List = []
 
         if delspace2:

@@ -154,7 +154,7 @@ class Temp_Save:
                     break
                 except:
                     old_data = storage.get("timeline_data")
-            if save_data is None:
+            if not isinstance(save_data, dict):
                 # それでも読み込めない場合は上書きせず、ユーザーに再保存を促す
                 message.content.controls[0].visible = False
                 message.content.controls[1].value = "保存済みのタイムラインデータが読み込めませんでした。もう一度「一時保存」を押してください"
@@ -200,7 +200,7 @@ class Temp_Save:
                     break
                 except:
                     pre_old_location_data = storage.get("location_data")
-            if old_location_data is None:
+            if not isinstance(old_location_data, dict):
                 # それでも読み込めない場合は上書きせず、ユーザーに確認と再保存を促す
                 message.content.controls[0].visible = False
                 message.content.controls[1].value = "保存済みの病棟データが読み込めませんでした。病棟を選択し直して、もう一度「一時保存」を押してください"
@@ -237,7 +237,7 @@ class Temp_Save:
                     break
                 except:
                     preload = storage.get("radio_selected_data")
-            if load_radio_data is None:
+            if not isinstance(load_radio_data, dict):
                 # それでも読み込めない場合は上書きせず、ユーザーに確認と再保存を促す
                 message.content.controls[0].visible = False
                 message.content.controls[1].value = "保存済みの単一選択データが読み込めませんでした。選択を確認して、もう一度「一時保存」を押してください"
