@@ -86,7 +86,7 @@ class Handlers_setting:
         except:
             load_data={}
         try:
-            dat = parse_json_value(load_data) 
+            dat = parse_json_value(load_data) or {}
         except:
             dat = {}
         

@@ -1,3 +1,4 @@
+from storage import storage
 #デフォルトで表示する業務内容のON/OFFを切り替える表示設定
 #client_storage内に保存する
 
