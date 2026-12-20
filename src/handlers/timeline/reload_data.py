@@ -41,6 +41,7 @@ class ReloadDataHandler:
         total_num_pm,
         ):
         import json
+        page.end_drawer = drawer
         page.show_end_drawer()
         #保存しているデータを読み出す
         #write csv時の保存名：timeline_data
@@ -49,7 +50,7 @@ class ReloadDataHandler:
         except:
             load_data = {}
         try:
-            dat = parse_json_value(load_data)
+            dat = parse_json_value(load_data) or {}
         except:
             dat = {}
         #save_data = {"date_phName":dict_data}
