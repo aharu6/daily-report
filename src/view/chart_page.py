@@ -27,11 +27,17 @@ class ChartPage:
         self.selected_file_name=ft.Column()
         #ファイル絞り込み用のハンドラ
         # Flet 1.x の Tabs は TabBar + TabBarView を content に持つ形
-        self.file_filer_bar = ft.TabBar(tabs=[])
-        self.file_filer_view = ft.TabBarView(controls=[], expand=True)
+        # 空タブは selected_index が範囲外になるため、最初から2タブ置く
+        self.file_filer_bar = ft.TabBar(tabs=[
+            ft.Tab(label="絞り込みなし"),
+            ft.Tab(label="絞り込みあり"),
+        ])
+        self.file_filer_view = ft.TabBarView(
+            controls=[ft.Column(), ft.Column()], expand=True
+        )
         self.file_filer = ft.Tabs(
-            length=0,
-            selected_index=-1,
+            length=2,
+            selected_index=0,
             animation_duration=500,
             content=ft.Column(
                 controls=[self.file_filer_bar, self.file_filer_view],
