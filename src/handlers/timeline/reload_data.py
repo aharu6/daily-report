@@ -44,7 +44,8 @@ class ReloadDataHandler:
         try:
             page.end_drawer = drawer
             page.update()
-            page.show_end_drawer()
+            # Flet 1.x の show_end_drawer は非同期。run_task で実行する
+            page.run_task(page.show_end_drawer)
         except Exception:
             import traceback
             from pathlib import Path
