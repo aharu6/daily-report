@@ -11,7 +11,7 @@ from components.components import (
 )
 from handlers.timeline.handlers import Handlers
 from handlers.timeline.temp_save import Temp_Save
-from handlers.timeline.handdrag_will_accept import Add_will_accept
+from handlers.timeline.handdrag_will_accept import Add_will_accept, log_drag
 from handlers.timeline.drag_leave import DragLeave
 from handlers.timeline.reload_data import ReloadDataHandler
 from handlers.timeline.write_csv import WriteCSVHandler
@@ -366,6 +366,9 @@ class TimelinePage:
                                     border_radius=ft.BorderRadius.only(top_left = 10,bottom_right = 10),
                                 ),
                                 data={"task": kind},
+                                on_drag_start=lambda e: log_drag(
+                                    f"drag_start task={e.control.data}"
+                                ),
                             ),
                         ],
                         col={"sm": 3, "md": 2, "xl": 1},
