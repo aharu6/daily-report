@@ -1,4 +1,5 @@
 from models.models import DataModel
+from pathlib import Path
 import flet as ft
 from .handdrag_will_accept import Add_will_accept
 from .color_handlers import ColorHandlers
@@ -29,6 +30,11 @@ class DragHandlers:
         radio_selected_data,
         date,
     ):
+        try:
+            with open(Path.home() / "daily-report-error.log", "a", encoding="utf-8") as f:
+                f.write(f"drag_accepted src_id={getattr(e,'src_id',None)} target={getattr(e,'target',None)}\n")
+        except Exception:
+            pass
         model = DataModel()
 
         # print(e.target)
