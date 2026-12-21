@@ -582,13 +582,13 @@ class TimelinePage:
         self.backscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_BACK_IOS),
             width = 450,
-            on_click = lambda _:self.TimeLine.scroll_to(delta = -100,duration = 200)
+            on_click = lambda _:self.page.run_task(self.TimeLine.scroll_to, delta=-100, duration=200)
         )
         #コンテンツ右移動まで移動するボタン
         self.forwardscrollButton = ft.Button(
             content = ft.Icon(ft.Icons.ARROW_FORWARD_IOS),
             width = 450,
-            on_click  = lambda _ :self.TimeLine.scroll_to(delta = 100,duration = 200) #self.TimeLine.scroll_to(delta = 40,duration = 200)
+            on_click  = lambda _:self.page.run_task(self.TimeLine.scroll_to, delta=100, duration=200),
         )
         #deltaが効くのなら+ と-で左右にスクロールできればいい
         #Timelineの外側に置くたwめにさらに囲む必要
