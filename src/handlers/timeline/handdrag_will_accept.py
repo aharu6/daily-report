@@ -1,7 +1,30 @@
 import flet as ft
+from pathlib import Path
+
+
+def log_drag(message):
+    """ドラッグ切り分け用ログを ~/daily-report-error.log に追記する。
+
+    drag_start（パレット側でドラッグ開始）→ drag_will_accept（枠の上に
+    来たか、accept の真偽と group）→ drag_accepted（ドロップ受理）の
+    どこまで進んだかで、効かない原因の場所を切り分けるための一時的な
+    記録。原因が分かったら呼び出しごと削除してよい。
+    """
+    try:
+        with open(Path.home() / "daily-report-error.log", "a", encoding="utf-8") as f:
+            f.write(message + "\n")
+    except Exception:
+        pass
+
+
 class Add_will_accept:
     @staticmethod
     def drag_will_accept(e,page,columns,drag_data):
+        log_drag(
+            f"drag_will_accept accept={getattr(e, 'accept', None)} "
+            f"group={getattr(e.control, 'group', None)} "
+            f"num={e.control.data.get('num') if isinstance(e.control.data, dict) else None}"
+        )
         #TrueかFalseで帰ってくるはず
         #Falseならgroup = "timeline"に変更してon_moveを追加する
         #on_moveコンテンツを減らして、・だけにする、data = {"time","task","num"}だけ渡しておく
