@@ -90,6 +90,7 @@ class SelectDirectoryHandler:
                 ft.Column(),
             ]
             file_filer_content.length=2
+            file_filer_content.selected_index=0
 
             df_ready_message = ft.Text("選択したファイルを集計する準備ができました。集計を開始することができます。", color=ft.Colors.GREEN,visible = False)
             parent_instance.file_filer_view.controls[0].controls = [

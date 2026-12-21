@@ -31,7 +31,7 @@ class ChartPage:
         self.file_filer_view = ft.TabBarView(controls=[], expand=True)
         self.file_filer = ft.Tabs(
             length=0,
-            selected_index=0,
+            selected_index=-1,
             animation_duration=500,
             content=ft.Column(
                 controls=[self.file_filer_bar, self.file_filer_view],
