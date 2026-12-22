@@ -427,7 +427,7 @@ class Handlers_Chart:
 
             chart_field.controls = [
                 *period_ui,
-                ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False)),
+                ft.Card(content=PlotlyChart(figure=bar_chart, expand=True, original_size=False)),
                 ft.ResponsiveRow(controls=[expansion_button, download_button])
             ]
             chart_field.update()
@@ -464,7 +464,7 @@ class Handlers_Chart:
                     chart_field.controls = [
                         *period_ui,
                         ft.ListTile(),  # 期間表示プレースホルダー
-                        ft.Card(content=PlotlyChart(bar_chart, expand=True, original_size=False)),
+                        ft.Card(content=PlotlyChart(figure=bar_chart, expand=True, original_size=False)),
                         ft.ResponsiveRow(controls=[expansion_button, download_button])
                     ]
                     page.update()
@@ -701,7 +701,7 @@ class Handlers_Chart:
             
             chart_field.controls = [
                 *period_ui,
-                ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False)),
+                ft.Card(content=PlotlyChart(figure=fig_bar, expand=True, original_size=False)),
                 ft.ResponsiveRow(controls=[expansion_button, download_button])
             ]
             page.update()
@@ -766,7 +766,7 @@ class Handlers_Chart:
                     
                     chart_field.controls = [
                         *period_ui,
-                        ft.Card(content=PlotlyChart(fig_bar, expand=True, original_size=False)),
+                        ft.Card(content=PlotlyChart(figure=fig_bar, expand=True, original_size=False)),
                         ft.ResponsiveRow(controls=[expansion_button, download_button])
                     ]
                     page.update()

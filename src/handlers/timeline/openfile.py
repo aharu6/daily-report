@@ -6,7 +6,7 @@ from handlers.timeline.handlers import Handlers
 import json
 from handlers.timeline.make_popup import MakePopup
 from handlers.timeline.task_constants import is_counter_hidden_task, SUMMARY_TASK, SUMMARY_DESTINATIONS
-from handlers.timeline.handdrag_will_accept import Add_will_accept
+from handlers.timeline.handdrag_will_accept import Add_will_accept, log_drag
 from handlers.timeline.drag_leave import DragLeave
 #csvファイル読み込みハンドラ
 class Openfile:
@@ -23,6 +23,7 @@ class Openfile:
                         require_location,update_location_data,
                         radio_selected_data,date,total_num_am,total_num_pm,):
         try:
+            log_drag(f"csv_load_start path={e.files[0].path}")
             csv_file = pd.read_csv(e.files[0].path, keep_default_na=False)
             # 読み込み前に既存のタイムラインデータをクリアする
             # （残したまま読み込むと、CSVに無い時間帯へ前のデータが残る）
@@ -430,8 +431,9 @@ class Openfile:
                 require_location.content.controls[2].visible =True
             
             page.update()
-            
+            log_drag("csv_load_done")
         except Exception as ex:
             print(f"Error reading CSV file: {ex}")
             import traceback
+            log_drag("csv_load_error\n" + traceback.format_exc())
             traceback.print_exc()
