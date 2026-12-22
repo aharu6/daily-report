@@ -10,7 +10,7 @@ class PreviewChartHandler:
         dialog = ft.AlertDialog(
             title=ft.Text("Preview"),
             content=ft.Container(
-                content=chart,
+                content=PlotlyChart(figure=chart),
             ),
             actions=[
                 ft.TextButton("Close",on_click=lambda e: page.pop_dialog())
