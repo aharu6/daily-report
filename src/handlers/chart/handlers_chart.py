@@ -240,11 +240,14 @@ class Handlers_Chart:
         #割合を出すためのlocateごとの合計値
         total_counts=locate_data["counts"].sum()
 
-        for _,row in locate_data.iterrows():
+        # 色マップに無い業務名は、灰色ではなく色パレットを順に割り当てる
+        palette = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A",
+                   "#19D3F3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"]
+        for idx, (_, row) in enumerate(locate_data.iterrows()):
             task_name=row["task"]
             print(task_name)
             value=row["counts"]
-            color=TASK_COLOR_MAP.get(task_name, "#CCCCCC")  # デフォルト
+            color=TASK_COLOR_MAP.get(task_name, palette[idx % len(palette)])
 
             print(value/total_counts*100)
             chart_sections.append(
@@ -274,18 +277,28 @@ class Handlers_Chart:
 
         labels = []
         values = []
-        for _,row in locate_data.iterrows():
+        colors = []
+        # 画面表示（PieChart）と同じ色割り当てにする
+        palette = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A",
+                   "#19D3F3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"]
+        for idx, (_, row) in enumerate(locate_data.iterrows()):
             task_name=row["task"]
             value=row["counts"]
             labels.append(task_name)
             values.append(float(value/total_counts) if total_counts > 0 else 0)
+            colors.append(TASK_COLOR_MAP.get(task_name, palette[idx % len(palette)]))
 
+        # 画面表示に合わせてドーナツ型・ラベル内側表示・凡例なしにする
         fig = px.pie(
             names=labels,
             values=values,
             title=f"{location_data}の業務割合",
-            height=400
+            height=400,
+            hole=0.5,
+            color_discrete_sequence=colors,
         )
+        fig.update_traces(textinfo="label+percent", textposition="inside")
+        fig.update_layout(showlegend=False)
         return fig
     @staticmethod
     def detect_encoding(file_path):
@@ -540,7 +553,7 @@ class Handlers_Chart:
                         ft.Card(
                             content=ft.Column(
                                 controls=[
-                                    fig,
+                                    PlotlyChart(figure=fig_for_download, width=400, height=400),
                                     ft.Text(locate),
                                     Handlers_Chart._create_download_button(page, fig_for_download, "piechart"),
                                     Handlers_Chart._create_preview_button(chart=fig_for_download,page=page)
@@ -593,7 +606,7 @@ class Handlers_Chart:
                                 ft.Card(
                                     content=ft.Column(
                                         controls=[
-                                            fig,
+                                            PlotlyChart(figure=fig_for_download, width=400, height=400),
                                             ft.Text(locate),
                                             #ダウンロード用にはplotlyの図を渡す
                                             Handlers_Chart._create_download_button(page, fig_for_download, f"piechart_{locate}"),
