@@ -44,7 +44,7 @@ class Handlers_analyze:
             yaxis=dict(title="業務内容"),
         )
         result_field.controls=[
-            PlotlyChart(fig),#グラフ
+            PlotlyChart(figure=fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.Button(
                 "保存",
@@ -214,7 +214,7 @@ class Handlers_analyze:
             yaxis=dict(title="記録回数")
         )
         result_field.controls=[
-            PlotlyChart(fig),#グラフ
+            PlotlyChart(figure=fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.Button(
                 "保存",
@@ -260,7 +260,7 @@ class Handlers_analyze:
             yaxis=dict(title="記録回数")
         )
         result_field.controls=[
-            PlotlyChart(fig),#グラフ
+            PlotlyChart(figure=fig),#グラフ
             Handlers_Chart._create_preview_button(chart=fig,page=page), # グラフのプレビュー用ボタン
             ft.Button(
                 "保存",
