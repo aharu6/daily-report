@@ -284,7 +284,7 @@ class Handlers_Chart:
             names=labels,
             values=values,
             title=f"{location_data}の業務割合",
-            height=1500
+            height=400
         )
         return fig
     @staticmethod
@@ -540,10 +540,10 @@ class Handlers_Chart:
                         ft.Card(
                             content=ft.Column(
                                 controls=[
-                                    fig,
+                                    PlotlyChart(figure=fig_for_download),
                                     ft.Text(locate),
                                     Handlers_Chart._create_download_button(page, fig_for_download, "piechart"),
-                                    Handlers_Chart._create_preview_button(chart=fig,page=page)
+                                    Handlers_Chart._create_preview_button(chart=fig_for_download,page=page)
                                 ],
                                 width="30%",
                             ),
@@ -594,11 +594,11 @@ class Handlers_Chart:
                                 ft.Card(
                                     content=ft.Column(
                                         controls=[
-                                            fig,
+                                            PlotlyChart(figure=fig_for_download),
                                             ft.Text(locate),
                                             #ダウンロード用にはplotlyの図を渡す
                                             Handlers_Chart._create_download_button(page, fig_for_download, f"piechart_{locate}"),
-                                            Handlers_Chart._create_preview_button(chart=fig,page=page)
+                                            Handlers_Chart._create_preview_button(chart=fig_for_download,page=page)
                                         ],
                                         width="30%",
                                     ),
