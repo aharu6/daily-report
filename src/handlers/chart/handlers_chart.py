@@ -240,11 +240,14 @@ class Handlers_Chart:
         #割合を出すためのlocateごとの合計値
         total_counts=locate_data["counts"].sum()
 
-        for _,row in locate_data.iterrows():
+        # 色マップに無い業務名は、灰色ではなく色パレットを順に割り当てる
+        palette = ["#636EFA", "#EF553B", "#00CC96", "#AB63FA", "#FFA15A",
+                   "#19D3F3", "#FF6692", "#B6E880", "#FF97FF", "#FECB52"]
+        for idx, (_, row) in enumerate(locate_data.iterrows()):
             task_name=row["task"]
             print(task_name)
             value=row["counts"]
-            color=TASK_COLOR_MAP.get(task_name, "#CCCCCC")  # デフォルト
+            color=TASK_COLOR_MAP.get(task_name, palette[idx % len(palette)])
 
             print(value/total_counts*100)
             chart_sections.append(
@@ -540,7 +543,7 @@ class Handlers_Chart:
                         ft.Card(
                             content=ft.Column(
                                 controls=[
-                                    fig,
+                                    PlotlyChart(figure=fig_for_download, width=400, height=400),
                                     ft.Text(locate),
                                     Handlers_Chart._create_download_button(page, fig_for_download, "piechart"),
                                     Handlers_Chart._create_preview_button(chart=fig_for_download,page=page)
@@ -593,7 +596,7 @@ class Handlers_Chart:
                                 ft.Card(
                                     content=ft.Column(
                                         controls=[
-                                            fig,
+                                            PlotlyChart(figure=fig_for_download, width=400, height=400),
                                             ft.Text(locate),
                                             #ダウンロード用にはplotlyの図を渡す
                                             Handlers_Chart._create_download_button(page, fig_for_download, f"piechart_{locate}"),
