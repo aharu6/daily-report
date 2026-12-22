@@ -553,7 +553,7 @@ class Handlers_Chart:
                         ft.Card(
                             content=ft.Column(
                                 controls=[
-                                    PlotlyChart(figure=fig_for_download, width=400, height=400),
+                                    fig,
                                     ft.Text(locate),
                                     Handlers_Chart._create_download_button(page, fig_for_download, "piechart"),
                                     Handlers_Chart._create_preview_button(chart=fig_for_download,page=page)
@@ -606,7 +606,7 @@ class Handlers_Chart:
                                 ft.Card(
                                     content=ft.Column(
                                         controls=[
-                                            PlotlyChart(figure=fig_for_download, width=400, height=400),
+                                            fig,
                                             ft.Text(locate),
                                             #ダウンロード用にはplotlyの図を渡す
                                             Handlers_Chart._create_download_button(page, fig_for_download, f"piechart_{locate}"),
