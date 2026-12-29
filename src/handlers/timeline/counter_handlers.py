@@ -61,7 +61,7 @@ class CounterHandlers:
                 ft.IconButton(
                     ft.Icons.ARROW_DROP_DOWN_OUTLINED,
                     icon_size=25,
-                    on_click=lambda _: CounterHandlers.counterMinus(
+                    on_click=lambda e: CounterHandlers.counterMinus(
                         e, count_field, count_dict, time
                     ),
                     style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
