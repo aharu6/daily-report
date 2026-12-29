@@ -6,6 +6,21 @@ from components.compoments_chart import FilePickCard
 from handlers.chart.analyze_handler import Handlers_analyze
 from handlers.chart.select_directory import SelectDirectoryHandler
 class ChartPage:
+    @staticmethod
+    def _safe_call(func, **kwargs):
+        """Chart生成の例外をログに残す（画面だけでは原因が分からないため）。"""
+        try:
+            func(**kwargs)
+        except Exception:
+            import traceback
+            from pathlib import Path
+            try:
+                with open(Path.home() / "daily-report-error.log", "a", encoding="utf-8") as f:
+                    f.write(f"\nchart_error {func.__name__}\n")
+                    f.write(traceback.format_exc())
+            except Exception:
+                pass
+            raise
     def __init__(self, page):
         self.page = page
         # データフレームを定義しておく
@@ -55,7 +70,7 @@ class ChartPage:
         self.chart1card = ft.Card(
             content=ft.TextButton(
                 "グラフを生成",
-                on_click=lambda _: Handlers_Chart.ComponentChart_for_standard(
+                on_click=lambda _: ChartPage._safe_call(Handlers_Chart.ComponentChart_for_standard, 
                     dataframe=self.dataframe,chart_field= self.chart1_field,page= page,
                     parent_instance_standard=self,
                 ),
@@ -68,7 +83,7 @@ class ChartPage:
         self.chart2card = ft.Card(
             content=ft.TextButton(
                 "グラフを生成",
-                on_click=lambda _: Handlers_Chart.ComponentChart_for_location(
+                on_click=lambda _: ChartPage._safe_call(Handlers_Chart.ComponentChart_for_location, 
                     dataframe=self.dataframe, chart_field=self.chart2_field, page=page,
                     chart2_info=self.chart2_field_info,
                     parent_instance_locate=self,
@@ -82,7 +97,7 @@ class ChartPage:
         self.chart3card = ft.Card(
             content=ft.TextButton(
                 "グラフを生成",
-                on_click=lambda _: Handlers_Chart.ComponentChart_for_self(
+                on_click=lambda _: ChartPage._safe_call(Handlers_Chart.ComponentChart_for_self, 
                     dataframe=self.dataframe, chart_field=self.chart3_field,page=page,
                     parent_instance_self_df=self,
                 ),
@@ -95,7 +110,7 @@ class ChartPage:
         self.chart4card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.count_par_time(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.count_par_time, 
                     dataframe=self.dataframe, result_field=self.chart4_field, page=self.page,
                     all_df=self.all_df
                 )
@@ -108,7 +123,7 @@ class ChartPage:
         self.chart5card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.task_par_count(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.task_par_count, 
                     dataframe=self.dataframe, result_field=self.chart5_field, page=self.page,
                     all_df=self.all_df
                 )
@@ -121,7 +136,7 @@ class ChartPage:
         self.chart6card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.task_par_location(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.task_par_location, 
                     dataframe=self.dataframe, result_field=self.chart6_field, page=self.page,
                     all_df=self.all_df,
                 )
@@ -134,7 +149,7 @@ class ChartPage:
         self.chart7card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.time_task_analysis(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.time_task_analysis, 
                     dataframe=self.dataframe, result_field=self.chart7_field, page=self.page,
                     all_df=self.all_df,
                 )
@@ -146,7 +161,7 @@ class ChartPage:
         self.chart8card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.comment_analysis(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.comment_analysis, 
                     dataframe=self.dataframe, result_field=self.chart8_field, page=self.page,
                     all_df=self.all_df,
                 )
@@ -161,7 +176,7 @@ class ChartPage:
         self.chart10_0card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.self_analysis_total_time(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.self_analysis_total_time, 
                     dataframe=self.dataframe, result_field=self.chart10_0_field, page=self.page,self_df=self.self_df
                 )
             )
@@ -172,7 +187,7 @@ class ChartPage:
         self.chart10card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.self_analysis(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.self_analysis, 
                     dataframe=self.dataframe, result_field=self.chart10_field, page=self.page,
                     self_df=self.self_df,
                 )
@@ -186,7 +201,7 @@ class ChartPage:
         self.chart11card=ft.Card(
             content=ft.TextButton(
                 "集計",
-                on_click=lambda _:Handlers_analyze.locate_analysis(
+                on_click=lambda _:ChartPage._safe_call(Handlers_analyze.locate_analysis, 
                     dataframe=self.dataframe, result_field=self.chart11_field, page=self.page,
                     locate_df=self.locate_df,
                 )
